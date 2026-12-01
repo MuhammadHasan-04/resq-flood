@@ -1,0 +1,45 @@
+place,province,lat,lon,pass_time,platform,orbit,age_days,valid_pct,verdict,flood_km2,counted_km2,permanent_km2,seasonal_km2,shift_note,download_s,optical,gfm_flood_km2,csi,gfm_says_flood,tp,fp,fn,seconds
+Dadu,Sindh,26.73,67.78,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,0.41,0.36,0.02,0.0,,0.0,2026-11-16 (0.1 % cloud),0.0,,False,0,625,0,24.0
+Johi,Sindh,26.69,67.61,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,2.9,100.0,FLOOD DETECTED,4.08,3.92,0.01,0.0,,22.4,2026-11-16 (0.1 % cloud),1.05,0.242,False,2331,7038,282,29.6
+Manchar Lake,Sindh,26.42,67.67,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,4.06,0.87,75.44,2.46,,17.4,2026-11-16 (0.1 % cloud),0.6,0.472,True,1478,1617,34,29.6
+Larkana,Sindh,27.56,68.21,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,2.9,99.9,NO FLOOD DETECTED,1.92,1.06,0.1,0.08,,15.9,2026-11-08 (0.0 % cloud),0.04,0.035,False,84,2301,10,26.0
+Jacobabad,Sindh,28.28,68.44,2026-11-12T13:27:44Z,sentinel-1d,ascending 144,7.9,100.0,FLOOD DETECTED,5.17,4.18,0.24,0.07,,22.2,2026-11-10 (29.9 % cloud),0.31,0.08,False,766,8850,16,38.6
+Sukkur (Indus),Sindh,27.7,68.86,2026-11-15T01:16:50Z,sentinel-1d,descending 5,5.5,33.6,NO FLOOD DETECTED,0.95,0.24,1.43,0.13,,10.9,2026-11-08 (0.0 % cloud),,,,,,,17.5
+Khairpur,Sindh,27.53,68.76,2026-11-12T13:27:16Z,sentinel-1d,ascending 144,7.9,100.0,NO FLOOD DETECTED,2.8,0.79,0.02,1.05,,36.2,2026-11-10 (14.7 % cloud),0.09,0.094,False,202,1928,16,91.1
+Nawabshah,Sindh,26.24,68.41,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,1.42,0.84,0.1,0.1,,14.9,2026-11-08 (0.0 % cloud),0.05,0.07,False,108,1411,22,32.0
+Hyderabad,Sindh,25.39,68.37,2026-11-17T13:34:59Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,2.51,0.6,1.25,0.57,,18.0,2026-11-13 (24.3 % cloud),0.07,0.118,False,142,1042,24,28.0
+Mirpur Khas,Sindh,25.53,69.01,2026-11-15T01:17:15Z,sentinel-1d,descending 5,5.5,100.0,FLOOD DETECTED,2.6,2.27,0.05,0.03,,23.6,2026-11-13 (17.7 % cloud),,,,,,,31.5
+Badin,Sindh,24.66,68.84,2026-11-15T01:17:40Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,0.86,0.32,0.19,0.06,,19.5,2026-11-13 (34.3 % cloud),,,,,,,25.7
+Thatta,Sindh,24.75,67.92,2026-11-17T13:34:59Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,3.15,0.99,1.09,0.5,,78.0,2026-11-13 (32.1 % cloud),0.17,0.119,False,415,3062,5,88.8
+Karachi,Sindh,24.86,67.01,2026-11-17T13:34:59Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,0.31,0.04,5.82,0.08,,18.2,2026-11-16 (2.1 % cloud),0.0,,False,0,178,0,30.3
+Rajanpur,Punjab,29.1,70.33,2026-11-19T13:19:43Z,sentinel-1d,ascending 71,1.0,100.0,NO FLOOD DETECTED,1.09,0.4,0.58,0.02,,16.5,2026-11-10 (0.7 % cloud),0.16,0.167,False,283,1307,109,29.3
+Dera Ghazi Khan,Punjab,30.06,70.63,2026-11-19T13:19:43Z,sentinel-1d,ascending 71,1.0,100.0,NO FLOOD DETECTED,0.27,0.23,0.0,0.0,,14.4,2026-11-10 (8.6 % cloud),0.07,0.057,False,49,695,116,23.6
+Muzaffargarh,Punjab,30.07,71.19,2026-11-19T13:19:43Z,sentinel-1d,ascending 71,1.0,100.0,NO FLOOD DETECTED,2.36,1.75,0.2,0.01,,33.5,2026-11-17 (0.0 % cloud),0.82,0.438,False,1763,1960,298,43.2
+Multan,Punjab,30.2,71.47,2026-11-19T13:19:43Z,sentinel-1d,ascending 71,1.0,100.0,NO FLOOD DETECTED,0.17,0.16,0.0,0.0,,20.2,2026-11-17 (0.0 % cloud),0.0,,False,0,300,0,46.8
+Bahawalpur,Punjab,29.4,71.68,2026-11-19T13:19:43Z,sentinel-1d,ascending 71,1.0,100.0,NO FLOOD DETECTED,0.4,0.33,0.0,0.0,,28.7,2026-11-17 (0.0 % cloud),0.26,0.272,False,324,541,328,38.4
+Jhang (Chenab),Punjab,31.27,72.32,2026-11-14T13:11:58Z,sentinel-1d,ascending 173,6.0,100.0,NO FLOOD DETECTED,0.3,0.24,0.0,0.0,,34.9,2026-11-15 (0.0 % cloud),0.1,0.444,False,210,230,33,47.7
+Mianwali (Indus),Punjab,32.58,71.54,2026-11-15T01:15:35Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,3.76,1.26,0.04,0.16,,28.0,2026-11-15 (0.0 % cloud),,,,,,,34.0
+Kasur (Sutlej),Punjab,31.12,74.45,2026-11-17T00:59:30Z,sentinel-1d,descending 34,3.5,100.0,NO FLOOD DETECTED,0.05,0.04,0.0,0.0,,23.8,2026-11-17 (0.0 % cloud),0.01,0.214,False,25,88,4,36.7
+Lahore (Ravi),Punjab,31.58,74.3,2026-11-17T00:59:05Z,sentinel-1d,descending 34,3.5,100.0,NO FLOOD DETECTED,1.91,0.99,0.03,0.2,,21.5,2026-11-17 (0.0 % cloud),0.34,0.388,False,733,1049,106,33.9
+Sialkot (Chenab),Punjab,32.49,74.53,2026-11-17T00:59:05Z,sentinel-1d,descending 34,3.5,100.0,NO FLOOD DETECTED,0.12,0.06,0.01,0.0,,26.1,2026-11-17 (0.0 % cloud),0.02,0.385,False,52,83,0,34.4
+Narowal,Punjab,32.1,74.87,2026-11-17T00:59:05Z,sentinel-1d,descending 34,3.5,100.0,NO FLOOD DETECTED,0.01,0.0,0.0,0.0,,21.8,2026-11-17 (0.0 % cloud),0.0,,False,0,17,0,30.5
+Jhal Magsi,Balochistan,28.28,67.45,2026-11-17T13:35:51Z,sentinel-1d,ascending 42,2.9,100.0,FLOOD DETECTED,28.8,28.42,0.0,0.0,,29.0,2026-11-16 (2.0 % cloud),2.16,0.214,True,3746,12086,1648,39.3
+Dera Murad Jamali,Balochistan,28.55,68.22,2026-11-12T13:27:44Z,sentinel-1d,ascending 144,8.0,100.0,NO FLOOD DETECTED,0.81,0.13,0.32,0.2,,33.8,2026-11-16 (0.0 % cloud),0.0,0.007,False,4,550,0,43.3
+Dera Allah Yar,Balochistan,28.37,68.35,2026-11-12T13:27:44Z,sentinel-1d,ascending 144,8.0,100.0,NO FLOOD DETECTED,2.52,1.73,0.09,0.0,,16.9,2026-11-16 (0.0 % cloud),0.16,0.098,False,362,3311,34,30.9
+Sibi,Balochistan,29.54,67.88,2026-11-17T13:36:16Z,sentinel-1d,ascending 42,2.9,46.2,FLOOD DETECTED,1.94,1.82,0.0,0.0,,19.5,2026-11-16 (4.0 % cloud),0.71,0.259,False,772,1218,995,27.7
+Uthal (Lasbela),Balochistan,25.81,66.62,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,0.15,0.11,0.0,0.0,,34.2,2026-11-16 (0.1 % cloud),0.0,,False,0,223,0,44.4
+Quetta,Balochistan,30.18,67.0,2026-11-17T13:36:16Z,sentinel-1d,ascending 42,2.9,100.0,NO FLOOD DETECTED,0.23,0.19,0.0,0.0,,17.5,2026-11-16 (1.3 % cloud),0.0,0.026,False,2,66,10,52.1
+Gwadar,Balochistan,25.13,62.33,2026-11-11T01:50:15Z,sentinel-1d,descending 122,9.4,100.0,NO FLOOD DETECTED,1.32,0.69,60.78,0.15,,24.7,2026-11-14 (0.0 % cloud),,,,,,,32.6
+Nowshera (Kabul River),Khyber Pakhtunkhwa,34.02,71.98,2026-11-15T01:15:10Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,1.72,0.88,1.68,0.36,,16.0,2026-11-15 (0.0 % cloud),,,,,,,24.2
+Charsadda,Khyber Pakhtunkhwa,34.15,71.74,2026-11-15T01:15:10Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,1.64,0.57,0.56,0.31,,20.3,2026-11-08 (0.0 % cloud),,,,,,,29.0
+Peshawar,Khyber Pakhtunkhwa,34.01,71.56,2026-11-15T01:15:10Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,0.29,0.29,0.0,0.0,,23.2,2026-11-08 (0.0 % cloud),,,,,,,30.5
+Mardan,Khyber Pakhtunkhwa,34.2,72.04,2026-11-15T01:14:45Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,0.0,0.0,0.0,0.0,,26.0,2026-11-15 (0.0 % cloud),,,,,,,35.4
+Dera Ismail Khan,Khyber Pakhtunkhwa,31.83,70.9,2026-11-19T13:20:35Z,sentinel-1d,ascending 71,1.0,100.0,NO FLOOD DETECTED,3.57,0.16,2.41,2.59,,29.6,2026-11-13 (12.6 % cloud),0.83,0.57,False,1806,1096,269,49.2
+Mingora (Swat),Khyber Pakhtunkhwa,34.78,72.36,2026-11-15T01:14:45Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,0.23,0.18,0.0,0.0,,23.4,2026-11-15 (1.8 % cloud),,,,,,,37.7
+Tarbela Dam,Khyber Pakhtunkhwa,34.09,72.7,2026-11-15T01:14:45Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,1.97,1.0,24.51,0.31,,34.3,2026-11-15 (0.0 % cloud),,,,,,,100.4
+Chitral,Khyber Pakhtunkhwa,35.85,71.79,2026-11-15T01:14:20Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,0.43,0.2,0.03,0.12,,26.3,2026-11-08 (0.0 % cloud),,,,,,,33.4
+Islamabad,Islamabad,33.69,73.05,2026-11-14T13:12:50Z,sentinel-1d,ascending 173,6.0,98.2,NO FLOOD DETECTED,0.01,0.0,0.0,0.0,,21.5,2026-11-17 (0.0 % cloud),0.0,,False,0,5,0,56.7
+Mangla Dam,Azad Kashmir,33.15,73.65,2026-11-10T01:07:09Z,sentinel-1d,descending 107,10.5,100.0,NO FLOOD DETECTED,4.2,0.09,26.07,3.01,,45.2,2026-11-10 (0.5 % cloud),0.0,,False,0,39,0,58.6
+Muzaffarabad,Azad Kashmir,34.37,73.47,2026-11-10T01:06:44Z,sentinel-1d,descending 107,10.5,100.0,NO FLOOD DETECTED,1.17,0.98,0.1,0.01,,42.8,2026-11-17 (2.5 % cloud),0.0,,False,0,133,0,83.1
+Gilgit,Gilgit-Baltistan,35.92,74.31,2026-11-16T12:57:00Z,sentinel-1d,ascending 27,4.0,100.0,FLOOD DETECTED,3.31,3.08,0.04,0.0,,61.0,2026-11-17 (0.0 % cloud),0.0,,False,0,223,0,94.1
+Skardu,Gilgit-Baltistan,35.3,75.63,2026-11-17T00:58:15Z,sentinel-1d,descending 34,3.5,100.0,FLOOD DETECTED,17.53,13.21,2.6,1.48,,27.7,2026-11-17 (0.0 % cloud),0.58,0.225,False,1390,4714,64,42.4

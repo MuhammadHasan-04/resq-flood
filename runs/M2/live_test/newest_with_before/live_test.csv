@@ -1,0 +1,11 @@
+place,province,lat,lon,before,pass_time,platform,orbit,age_days,valid_pct,verdict,flood_km2,counted_km2,permanent_km2,seasonal_km2,shift_note,download_s,seconds
+Johi,Sindh,26.69,67.61,2026-05-26T13:36:04Z,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,3.0,100.0,FLOOD DETECTED,3.96,3.66,0.14,0.0,,0.0,38.8
+Jacobabad,Sindh,28.28,68.44,2026-05-21T13:28:22Z,2026-11-12T13:27:44Z,sentinel-1d,ascending 144,8.0,100.0,FLOOD DETECTED,4.64,3.94,0.8,0.02,,0.0,28.9
+Mirpur Khas,Sindh,25.53,69.01,2026-05-24T01:17:54Z,2026-11-15T01:17:15Z,sentinel-1d,descending 5,5.5,100.0,NO FLOOD DETECTED,2.26,1.72,0.5,0.03,,0.0,25.3
+Jhal Magsi,Balochistan,28.28,67.45,2026-05-26T13:36:29Z,2026-11-17T13:35:51Z,sentinel-1d,ascending 42,3.0,100.0,FLOOD DETECTED,6.25,2.61,23.8,0.0,,0.0,32.7
+Sibi,Balochistan,29.54,67.88,2026-05-29T01:25:21Z,2026-11-17T13:36:16Z,sentinel-1d,ascending 42,3.0,46.2,NO FLOOD DETECTED,1.35,0.75,0.72,0.0,,0.0,39.5
+Gilgit,Gilgit-Baltistan,35.92,74.31,2026-05-25T12:57:39Z,2026-11-16T12:57:00Z,sentinel-1d,ascending 27,4.0,100.0,NO FLOOD DETECTED,2.41,1.52,0.94,0.0,,0.0,64.7
+Skardu,Gilgit-Baltistan,35.3,75.63,2026-05-26T00:58:53Z,2026-11-17T00:58:15Z,sentinel-1d,descending 34,3.5,100.0,NO FLOOD DETECTED,1.67,0.33,19.62,0.11,,0.0,78.1
+Dadu,Sindh,26.73,67.78,2026-05-26T13:36:04Z,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,3.0,100.0,NO FLOOD DETECTED,0.3,0.19,0.14,0.0,,0.0,4.3
+Manchar Lake,Sindh,26.42,67.67,2026-05-26T13:36:04Z,2026-11-17T13:35:26Z,sentinel-1d,ascending 42,3.0,100.0,NO FLOOD DETECTED,2.45,0.65,77.06,1.09,,0.0,34.1
+Karachi,Sindh,24.86,67.01,2026-05-26T13:35:37Z,2026-11-17T13:34:59Z,sentinel-1d,ascending 42,3.0,100.0,NO FLOOD DETECTED,0.07,0.0,6.11,0.01,,0.0,22.9
