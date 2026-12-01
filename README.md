@@ -63,6 +63,23 @@ python scripts/check_data.py
 | SAR Otsu baseline vs TU Wien (same pass) | IoU 0.884, F1 0.939 (threshold −14.08 dB) |
 | Training tiles from this date | 183 tiles of 256 × 256 |
 
+## Flood detector and web app (final FYP-1)
+
+The trained U-Net (model M2) and its radar-threshold fallback run through one detector, `resqflood/detect.py`.
+These commands need the torch environment (WSL: `source ~/resq-venv/bin/activate`).
+
+| Step | Command |
+|---|---|
+| Web app (React pages + detection service) | `bash scripts/start_web_app.sh`, then open http://localhost:8000 |
+| Gradio interface | `python app/flood_app.py --model runs/M2/best_model.json`, then open http://localhost:7860 |
+| 19 demo cases | `python scripts/acceptance_test.py` |
+| Full verification (99 checks) | `python scripts/full_verification.py --model runs/M2/best_model.json` |
+| Awkward inputs (100 cases, offline) | `python scripts/edge_case_test.py` |
+| Web service with real uploads (44 checks) | `python scripts/web_api_test.py` (service must be running) |
+
+Details: `docs/FLOOD_DETECTOR.md` (how it decides, input rules, limits), `docs/WEB_APP.md` (running and using the
+web app) and `docs/PANEL_DEMO_CHECKLIST.md` (demo order and prepared answers).
+
 ## Repository layout
 
 ```
@@ -71,8 +88,8 @@ resqflood/       Python package: sar, floodmask, routing, boat, reports, api
 scripts/         command-line entry points
 tests/           unit tests on synthetic data (no DADU_DATA needed)
 eval/            fixed route test cases (route_cases.csv)
-docs/            pipeline, Phase 1 plan, data inventory
-frontend/        web map UI (placeholder)
+docs/            pipeline, detector, web app, demo checklist, Phase 1 plan, data inventory
+frontend/        pointer to the React web app (../resqflood-prototype)
 data/            only README; real data lives in DADU_DATA
 runs/            generated outputs (git-ignored)
 ```

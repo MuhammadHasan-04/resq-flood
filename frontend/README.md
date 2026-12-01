@@ -1,10 +1,14 @@
-# Frontend (to be built in Phase 1, weeks 4–5)
+# Frontend
 
-Planned: React + Leaflet map that calls the API.
+The web app is the React prototype shown at the defense. It lives next to this repo, in
+`../resqflood-prototype` (React 18, Vite, Tailwind, TypeScript), and its **Flood Detection** page now runs the
+trained model through `resqflood/api/detect_api.py`.
 
-- Flood mask for the selected date (`/flood/dates`)
-- Roads coloured by state, from `/flood/{date}/summary` and the scored GeoJSON
-- Route search (`/route?start_lon=..&start_lat=..&end_lon=..&end_lat=..&k=3`)
-- Report form (`POST /reports`) and report list
+Run everything with one command (see `docs/WEB_APP.md`):
 
+```bash
+bash scripts/start_web_app.sh        # inside WSL, then open http://localhost:8000
+```
+
+Still planned for FYP-2: a Leaflet map with roads coloured by state, route search and the crowd-report form.
 A working static reference is `DADU_DATA/Dadu_Flood_Data_Atlas_offline.html`.
