@@ -6,7 +6,10 @@ data/*
 *.gpkg
 *.zip
 outputs/
-runs/
+# model runs are in git (best.pt is under GitHub's 100 MB limit); these stay out:
+runs/**/last.pt
+runs/**/*.npz
+*.psd
 # Python
 __pycache__/
 *.pyc
