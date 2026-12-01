@@ -8,11 +8,14 @@ from __future__ import annotations
 import glob
 import math
 import os
+import shutil
 import urllib.request
 from pathlib import Path
 
 BASE = "https://storage.googleapis.com/global-surface-water/downloads2021"
 LAYERS = ("occurrence", "seasonality")
+TIMEOUT_S = 20                # a tile that does not start downloading within this time is skipped (no hang offline)
+_FAILED = set()               # tiles that already failed in this session are not tried again
 
 
 def tile_ids(west, south, east, north):
@@ -40,18 +43,23 @@ def ensure_tiles(bbox, jrc_dir, download=True, log=print):
     for tid in tile_ids(*bbox):
         for layer in LAYERS:
             p = find_local(jrc_dir, layer, tid)
-            if p is None and download and jrc_dir:
+            if os.environ.get("RESQ_OFFLINE") == "1":
+                download = False
+            if p is None and download and jrc_dir and (layer, tid) not in _FAILED:
                 dest = Path(jrc_dir) / "auto_downloaded" / layer / f"{layer}_{tid}v1_4_2021.tif"
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 url = f"{BASE}/{layer}/{layer}_{tid}v1_4_2021.tif"
                 try:
                     log(f"downloading JRC tile {dest.name} ...")
                     tmp = dest.with_suffix(".part")
-                    urllib.request.urlretrieve(url, tmp)
+                    with urllib.request.urlopen(url, timeout=TIMEOUT_S) as r, open(tmp, "wb") as f:
+                        shutil.copyfileobj(r, f)
                     tmp.replace(dest)
                     p = str(dest)
                 except Exception as e:
-                    log(f"[warn] could not download {url}: {e}")
+                    _FAILED.add((layer, tid))
+                    log(f"JRC tile {layer}_{tid} could not be downloaded ({type(e).__name__}: {str(e)[:80]}); "
+                        "permanent water from JRC is not available for this location.")
             if p:
                 out[layer].append(p)
             else:

@@ -9,6 +9,7 @@ import csv
 import hashlib
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -17,13 +18,14 @@ import rasterio
 import torch
 from torch.utils.data import Dataset
 
-from resqflood.sar.dataset import CHANNELS, load_chip
+from resqflood.sar.dataset import CHANNELS, load_chip, pre_path_for
 
 IGNORE = 255
 
 
 def read_manifest(root):
-    return list(csv.DictReader(open(Path(root) / "02_splits" / "manifest.csv")))
+    """02_splits/manifest.csv, or another manifest in 02_splits named by the RESQ_MANIFEST setting (e.g. manifest_v2.csv)."""
+    return list(csv.DictReader(open(Path(root) / "02_splits" / os.environ.get("RESQ_MANIFEST", "manifest.csv"))))
 
 
 def select_rows(rows, split, include_aux=False, train_qc=True, include_dry=False):
@@ -61,7 +63,8 @@ class ChipCache:
             return
         c = self.root / "01_chips"
         for i, r in enumerate(rows):
-            x, _ = load_chip(c / r["sar_file"], None, channels, self.stats)
+            x, _ = load_chip(c / r["sar_file"], None, channels, self.stats,
+                             pre_path=pre_path_for(self.root, r) if channels == "lee_bt" else None)
             with rasterio.open(c / r["label_file"]) as s:
                 lab = s.read()                       # water, flood, permanent, valid
             nod = np.all(x == 0, axis=0)
@@ -132,18 +135,26 @@ class TrainChips(Dataset):
     """Random crops with flips/rot90, calibration jitter and water-biased crop centres."""
 
     def __init__(self, cache: ChipCache, target="water", crop=384, epoch_mult=2, water_bias=0.5,
-                 gain_db=1.0, noise=0.03, seed=42, scale=(0.75, 1.33)):
+                 gain_db=1.0, noise=0.03, seed=42, scale=(0.75, 1.33), balance=False, ramp_db=0.0):
+        """balance: every dataset (2022 TU Wien, each GFM year, dry season, Sen1Floods11) gets the same total sampling
+        weight, so the largest source does not dominate. ramp_db: random smooth brightness ramp of up to +-ramp_db dB
+        across the crop (radar brightness changes across a swath with incidence angle)."""
         self.c, self.target, self.crop = cache, target, crop
         self.scale = scale
         self.n = len(cache.rows) * epoch_mult
-        self.water_bias, self.gain_db, self.noise = water_bias, gain_db, noise
+        self.water_bias, self.gain_db, self.noise, self.ramp_db = water_bias, gain_db, noise, ramp_db
         self.rng = np.random.default_rng(seed)
         st = cache.stats["channels"]
         names = CHANNELS[cache.channels]
         # a calibration offset of d dB shifts VV and VH bands equally (ratio bands unchanged)
-        self.gain_vec = np.array([(1.0 / st[n]["std"]) if ("minus" not in n) else 0.0 for n in names], "float32")
+        self.gain_vec = np.array([(1.0 / st[n.replace("PRE_", "")]["std"]) if ("minus" not in n) else 0.0 for n in names], "float32")
         flood_frac = np.array([float(r["water_frac"] if target == "water" else r["flood_frac"]) for r in cache.rows])
         w = np.where(flood_frac > 0.01, 2.0, 1.0)
+        if balance:
+            groups = np.array([r["dataset"] for r in cache.rows])
+            for g in np.unique(groups):
+                m = groups == g
+                w[m] = w[m] / w[m].sum()
         self.chip_p = w / w.sum()
 
     def __len__(self):
@@ -175,6 +186,12 @@ class TrainChips(Dataset):
         if self.gain_db > 0:
             valid = np.any(xc != 0, axis=0)
             xc = xc + (rng.uniform(-self.gain_db, self.gain_db) * self.gain_vec)[:, None, None] * valid
+        if self.ramp_db > 0:
+            valid = np.any(xc != 0, axis=0)
+            ang = rng.uniform(0, 2 * np.pi)
+            yy, xx = np.mgrid[0:cs, 0:cs].astype("float32") / max(cs - 1, 1) - 0.5
+            ramp = rng.uniform(-self.ramp_db, self.ramp_db) * (np.cos(ang) * xx + np.sin(ang) * yy) * 2
+            xc = xc + ramp[None] * self.gain_vec[:, None, None] * valid
         if self.noise > 0:
             xc = xc + rng.normal(0, self.noise, xc.shape).astype("float32")
         xt = torch.from_numpy(np.ascontiguousarray(xc, dtype="float32"))

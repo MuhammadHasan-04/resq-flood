@@ -34,7 +34,8 @@ def parse():
     ap.add_argument("--encoder", default="resnet34")
     ap.add_argument("--weights", default="imagenet", help="imagenet | none")
     ap.add_argument("--attention", default="scse", help="scse | none")
-    ap.add_argument("--channels", default="lee", choices=["lee", "raw", "all"])
+    ap.add_argument("--channels", default="lee", choices=["lee", "raw", "all", "lee_bt"],
+                    help="lee_bt = flood image + before-flood image (6 channels); chips without a before image are skipped")
     ap.add_argument("--target", default="water", choices=["water", "flood"])
     ap.add_argument("--include-aux", action="store_true", help="add QC-passed Sen1Floods11 weak chips to training")
     ap.add_argument("--include-dry", action="store_true", help="add dry-season chips (train_dry to training, val_dry to "
@@ -53,6 +54,10 @@ def parse():
     ap.add_argument("--patience", type=int, default=0, help="early stop after N epochs without val gain; 0 = off "
                     "(run the full cosine schedule - the LR must decay before the model settles)")
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--balance-datasets", action="store_true", help="equal sampling weight per dataset / flood year")
+    ap.add_argument("--gain-db", type=float, default=1.0, help="random calibration offset +- dB (M2: 1)")
+    ap.add_argument("--ramp-db", type=float, default=0.0, help="random brightness ramp across the crop +- dB (M2: 0)")
+    ap.add_argument("--manifest", default="", help="manifest file in 02_splits (default manifest.csv, M2)")
     ap.add_argument("--workers", type=int, default=0)
     ap.add_argument("--no-amp", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="debug: use only N chips per split")
@@ -87,9 +92,15 @@ def main():
         print("[warn] no CUDA GPU found - training on CPU will be very slow")
     a.batch = a.batch or auto_batch(device, a.crop)
 
+    if a.manifest:
+        os.environ["RESQ_MANIFEST"] = a.manifest
     rows = read_manifest(a.data)
     tr_rows = select_rows(rows, "train", a.include_aux, include_dry=a.include_dry)
     va_rows = select_rows(rows, "val", include_dry=a.include_dry)
+    if a.channels == "lee_bt":
+        from resqflood.sar.dataset import pre_path_for
+        tr_rows = [r for r in tr_rows if pre_path_for(a.data, r)]
+        va_rows = [r for r in va_rows if pre_path_for(a.data, r)]
     if a.limit:
         tr_rows, va_rows = tr_rows[:a.limit], va_rows[:max(2, a.limit // 4)]
     print(f"train chips: {len(tr_rows)}  val chips: {len(va_rows)}  batch: {a.batch}  crop: {a.crop}")
@@ -102,7 +113,8 @@ def main():
         to_single_pol(va_cache)
         print("single-polarisation mode: VH replaced by VV - mean(VV-VH) in training and validation")
 
-    ds = TrainChips(tr_cache, a.target, a.crop, a.epoch_mult, seed=a.seed, scale=tuple(a.scale_aug))
+    ds = TrainChips(tr_cache, a.target, a.crop, a.epoch_mult, seed=a.seed, scale=tuple(a.scale_aug),
+                    balance=a.balance_datasets, gain_db=a.gain_db, ramp_db=a.ramp_db)
     dl = torch.utils.data.DataLoader(ds, batch_size=a.batch, shuffle=False, drop_last=True,
                                      num_workers=a.workers, pin_memory=device.type == "cuda",
                                      worker_init_fn=worker_init if a.workers else None,

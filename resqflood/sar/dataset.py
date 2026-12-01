@@ -22,10 +22,32 @@ CHANNELS = {
     "lee": ["VV_lee7_dB", "VH_lee7_dB", "VV_minus_VH_lee7_dB"],
     "raw": ["VV_dB", "VH_dB", "VV_minus_VH_dB"],
     "all": ["VV_dB", "VH_dB", "VV_lee7_dB", "VH_lee7_dB", "VV_minus_VH_dB", "VV_minus_VH_lee7_dB"],
+    # before-and-after: the flood image's three Lee channels, then the same three from a before-flood (dry season) image
+    "lee_bt": ["VV_lee7_dB", "VH_lee7_dB", "VV_minus_VH_lee7_dB", "PRE_VV_lee7_dB", "PRE_VH_lee7_dB", "PRE_VV_minus_VH_lee7_dB"],
 }
 
 
-def load_chip(sar_path, label_path=None, channels="lee", stats=None, target="water"):
+def pre_path_for(root, r):
+    """Before-flood chip of a manifest row: its pre_file, or for 2022 TU Wien and dry-season chips the dry-season chip of
+    the same place (DRY_<chip_id>_<date>.tif; a dry chip is its own 'before' image). None if there is none."""
+    from glob import glob
+    c = Path(root) / "01_chips"
+    pf = str(r.get("pre_file") or "")
+    if pf and pf != "nan":
+        return c / pf
+    if r["dataset"] == "dry_season_2022":
+        return c / r["sar_file"]
+    if r["dataset"] == "tuwien_pakistan_2022":
+        hits = sorted(glob(str(c / "dry_season_2022" / "sar" / f"DRY_{r['chip_id']}_*.tif")))
+        return Path(hits[-1]) if hits else None
+    return None
+
+
+def load_chip(sar_path, label_path=None, channels="lee", stats=None, target="water", pre_path=None):
+    if channels == "lee_bt":
+        x, y = load_chip(sar_path, label_path, "lee", stats, target)
+        xp, _ = load_chip(pre_path, None, "lee", stats)
+        return np.concatenate([x, xp]).astype("float32"), y
     with rasterio.open(sar_path) as s:
         a = s.read().astype("float32")
     nod = (a == -32768).any(0)

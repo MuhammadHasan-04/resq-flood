@@ -6,9 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
-COLORS = {1: (255, 170, 0), 2: (225, 25, 35), 3: (30, 90, 225), 4: (0, 200, 210)}
+COLORS = {1: (255, 170, 0), 2: (225, 25, 35), 3: (30, 90, 225), 4: (0, 200, 210), 5: (150, 105, 60)}
 LEGEND = ("red = FLOOD · orange = possible flood (weak evidence, not counted) · blue = permanent water (river/lake) · "
-          "cyan = normal seasonal / river-corridor water")
+          "cyan = normal seasonal / river-corridor water · brown = already as dark in the dry-season image (not flood)")
 
 
 def sar_gray(vv_lee_db, valid):

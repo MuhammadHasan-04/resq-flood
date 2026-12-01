@@ -32,6 +32,14 @@ from scipy import ndimage
 from resqflood.sar import training_data as td
 
 DEFAULT_VV_THR_DB = -15.5
+# Fallback-only mode (U-Net missing or failed): the radar threshold alone cannot tell dry sand bars from water, so it
+# runs with a stricter threshold and a wider riverbank buffer. Chosen on the validation split only (Nov 2026):
+# validation flood 48/71, dry 48/52, river-only 10/10; held-out test flood 66/75, dry 43/50, river-only 18/20.
+FALLBACK_VV_THR_DB = -16.0
+FALLBACK_ONLY_PARAMS = dict(verdict_buffer_px=4, verdict_exclude_seasonal=True, verdict_seasonal_occ=25,
+                            min_blob_px=25, min_frac=0.04, min_km2=2.0)
+MIN_SIDE_PX = 32              # smaller images hold too little context for the Lee filter and the U-Net
+PAKISTAN_BOX = (60.0, 23.0, 78.0, 37.5)       # west, south, east, north: the area the model was trained for
 DEFAULT_PARAMS = dict(t_high=0.5, t_low=0.5, seasonal_occ=0, seasonal_as_class=False, verdict_buffer_px=1,
                       verdict_exclude_seasonal=True, verdict_seasonal_occ=50, min_blob_px=10, min_frac=0.005,
                       min_km2=0.5, perm_occ=80)
@@ -107,9 +115,13 @@ def jrc_masks(occ, sea, valid, params, verdict_zone=False):
     return perm, seasonal, zone
 
 
-def decide(prob, fb, valid, perm, seasonal, params, px_km2, verdict_zone=None):
+def decide(prob, fb, valid, perm, seasonal, params, px_km2, verdict_zone=None, high_ground=None, no_change=None):
     """Shared decision logic (used by the app, predict_scene, test_cases and tune_detector).
-    prob: U-Net probability (None -> fallback only). fb: fallback water mask. Returns classes + statistics."""
+    prob: U-Net probability (None -> fallback only). fb: fallback water mask. Returns classes + statistics.
+    high_ground: optional mask of pixels too high above the nearest river to hold floodwater (resqflood/hand.py);
+    water seen there is ignored. None (the default) leaves the decision unchanged.
+    no_change: optional mask of pixels that already looked like water in the dry-season reference image, or did not
+    get darker than in it (dry sand, smooth bare soil, radar shadow, ponds). They cannot be new flood: class 5."""
     p = params
     if prob is not None:
         flood = ((prob >= p["t_high"]) | ((prob >= p["t_low"]) & fb)) & valid
@@ -117,11 +129,20 @@ def decide(prob, fb, valid, perm, seasonal, params, px_km2, verdict_zone=None):
         weak = (((prob >= min(p["t_low"], 0.3)) | fb) & ~flood) & valid
     else:
         flood, both, weak = fb & valid, fb & valid, np.zeros_like(fb)
+    n_high = 0
+    if high_ground is not None:
+        n_high = int((flood & high_ground & ~perm).sum())
+        flood, both, weak = flood & ~high_ground, both & ~high_ground, weak & ~high_ground
+    unchanged = np.zeros(valid.shape, bool)
+    if no_change is not None:
+        unchanged = (flood | weak) & no_change & ~perm
+        flood, both, weak = flood & ~no_change, both & ~no_change, weak & ~no_change
     classes = np.zeros(valid.shape, "uint8")
     classes[weak & ~perm] = 1
     classes[flood & ~perm] = 2
     if p.get("seasonal_as_class"):
         classes[flood & seasonal] = 4
+    classes[unchanged] = 5
     classes[perm & (flood | weak | fb)] = 3
     classes[~valid] = 255
     # ---- verdict: count only flood outside normal water, riverbank buffer and tiny specks
@@ -137,6 +158,14 @@ def decide(prob, fb, valid, perm, seasonal, params, px_km2, verdict_zone=None):
         keep = np.zeros(n + 1, bool)
         keep[1:] = sizes >= p["min_blob_px"]
         cnt = keep[lab]
+    # flood inside the river's normal monsoon corridor (not counted by the verdict, used for "RIVER IN HIGH FLOOD")
+    zone_cnt = flood & ~perm & valid & vz if vz.any() else np.zeros(valid.shape, bool)
+    if p.get("min_blob_px", 0) and zone_cnt.any():
+        lab, n = ndimage.label(zone_cnt)
+        sizes = ndimage.sum(zone_cnt, lab, range(1, n + 1))
+        keep = np.zeros(n + 1, bool)
+        keep[1:] = sizes >= p["min_blob_px"]
+        zone_cnt = keep[lab]
     nvalid = max(int(valid.sum()), 1)
     n_flood = int((classes == 2).sum())
     n_cnt = int(cnt.sum())
@@ -144,17 +173,44 @@ def decide(prob, fb, valid, perm, seasonal, params, px_km2, verdict_zone=None):
     verdict = (frac >= p["min_frac"]) or (n_cnt * px_km2 >= p["min_km2"])
     return dict(classes=classes, flood=flood & ~perm, verdict_mask=cnt, verdict=bool(verdict),
                 stats=dict(flood_px=n_flood, both_px=int((both & ~perm).sum()), verdict_px=n_cnt,
+                           zone_flood_px=int(zone_cnt.sum()),
                            seasonal_flood_px=int((flood & seasonal & ~perm).sum()), nvalid=nvalid,
                            possible_px=int((classes == 1).sum()), perm_px=int((classes == 3).sum()),
-                           seasonal_px=int((classes == 4).sum())))
+                           seasonal_px=int((classes == 4).sum()), high_ground_px=n_high,
+                           unchanged_px=int((classes == 5).sum())))
+
+
+SMALL_FLOOD_KM2 = 5.0          # counted flood below this (and below 2 x min_frac): "SMALL FLOOD - CHECK"
+RIVER_FLOOD_KM2 = 5.0          # flood inside the river corridor at least this (and min_frac): "RIVER IN HIGH FLOOD"
+
+
+def verdict_level(verdict, cnt_km2, cnt_frac, zone_km2, zone_frac, params):
+    """Four-level answer for people. The yes/no verdict (and every test built on it) is unchanged:
+      FLOOD DETECTED        clear flood outside the river's normal area
+      SMALL FLOOD - CHECK   flood just above the limit: could be a small flood or standing water (irrigation, ponds)
+      RIVER IN HIGH FLOOD   no flood outside the corridor, but the river has spread widely inside its monsoon corridor
+      NO FLOOD DETECTED     nothing of note."""
+    if verdict:
+        if cnt_km2 < SMALL_FLOOD_KM2 and cnt_frac < 2 * params["min_frac"]:
+            return "SMALL FLOOD - CHECK", (
+                f"{cnt_km2:.1f} km² of new water, just above the limit. It may be a small flood or standing water in "
+                "fields or ponds: check the optical picture or a report from the ground.")
+        return "FLOOD DETECTED", f"{cnt_km2:.1f} km² of flood outside the river's normal area."
+    if zone_km2 >= RIVER_FLOOD_KM2 and zone_frac >= params["min_frac"]:
+        return "RIVER IN HIGH FLOOD", (
+            f"{zone_km2:.1f} km² of water inside the river's normal monsoon corridor (water there in 25 % or more of "
+            "years). The river is spread over its flood plain; villages on the plain may be cut off.")
+    return "NO FLOOD DETECTED", "No flood outside permanent water and the river's normal area."
 
 
 class FloodDetector:
     def __init__(self, ckpts=(), norm_stats=None, unet_threshold=0.5, vv_threshold_db=None, jrc_dir=None,
-                 tta=True, params=None, download_jrc=True):
+                 tta=True, params=None, download_jrc=True, dem_dir=None):
         self.models, self.cfg, self.device, self.error = [], None, None, None
         self.stats = json.load(open(norm_stats)) if norm_stats and Path(norm_stats).exists() else None
         self.vv_threshold_db, self.jrc_dir, self.tta, self.download_jrc = vv_threshold_db, jrc_dir, tta, download_jrc
+        from resqflood.hand import DEFAULT_DEM_DIR      # terrain heights; used only when params["hand_max_m"] is set
+        self.dem_dir = dem_dir or os.environ.get("RESQ_DEM") or (str(DEFAULT_DEM_DIR) if DEFAULT_DEM_DIR.exists() else None)
         self.params = dict(DEFAULT_PARAMS, t_high=unet_threshold, t_low=unet_threshold)
         if params:
             self.params.update(params)
@@ -261,6 +317,28 @@ class FloodDetector:
             return td.JRC(tiles["occurrence"], tiles["seasonality"]).layers(transform, crs, shape)
         return None, None
 
+    def high_ground(self, transform, crs, shape, params, notes):
+        """Pixels more than params['hand_max_m'] metres above the nearest river/lake, or None if not available."""
+        hmax = params.get("hand_max_m")
+        if not hmax or transform is None or crs is None or not self.jrc_dir or not self.dem_dir:
+            return None, None
+        from rasterio.transform import array_bounds
+        from rasterio.warp import transform_bounds
+        from resqflood.hand import MARGIN_DEG, hand_on_grid
+        from resqflood.jrc import ensure_tiles
+        b = array_bounds(*shape, transform)
+        w, s, e, n = transform_bounds(crs, "EPSG:4326", *b) if str(crs).upper() != "EPSG:4326" else b
+        bb = (w - MARGIN_DEG, s - MARGIN_DEG, e + MARGIN_DEG, n + MARGIN_DEG)
+        tiles = ensure_tiles(bb, self.jrc_dir, download=self.download_jrc, log=lambda m: None)
+        if not (tiles["occurrence"] and tiles["seasonality"]):
+            notes.append("Terrain check not applied: no JRC water map for this place.")
+            return None, None
+        hand = hand_on_grid(self.dem_dir, td.JRC(tiles["occurrence"], tiles["seasonality"]), transform, crs, shape,
+                            drain_occ=params.get("hand_drain_occ", 25), notes=notes)
+        if hand is None:
+            return None, None
+        return np.nan_to_num(hand, nan=-1e9) > hmax, hand
+
     # ------------------------------------------------------------------ main entry
     def detect(self, vv_lin, vh_lin=None, transform=None, crs=None, pixel_m=20.0, ref_vv_lin=None, ref_vh_lin=None,
                _water_only=False):
@@ -278,13 +356,17 @@ class FloodDetector:
                              + "detector settings tuned for single-polarisation input are used.")
             else:
                 notes.append("Only one polarisation (VV) available: VH approximated, U-Net reliability is reduced.")
+        from resqflood.sar_io import InputError
+        if min(vv_lin.shape) < MIN_SIDE_PX:
+            raise InputError(f"the image is too small to analyse ({vv_lin.shape[1]} x {vv_lin.shape[0]} pixels). At least "
+                             f"{MIN_SIDE_PX} x {MIN_SIDE_PX} pixels of about 20 m (640 m on the ground) are needed.")
         stack, valid = td.sar_stack(vv_lin.astype("float32"), vh_lin.astype("float32"), enl=4.4)
         if valid.sum() < 100:
-            from resqflood.sar_io import InputError
             raise InputError("the image contains no valid radar pixels")
         vv_lee = stack[2]
-        thr_db = vv_thr if vv_thr is not None else otsu(vv_lee[valid])
-        fb = (vv_lee < thr_db) & valid
+        # No tuned threshold (no model folder at all): Otsu alone would split dry land into two halves and call the
+        # darker half water, so it may only make the threshold stricter than the default, never looser.
+        thr_db = vv_thr if vv_thr is not None else min(otsu(vv_lee[valid]), DEFAULT_VV_THR_DB)
         prob = None
         if self.models:
             try:
@@ -292,6 +374,10 @@ class FloodDetector:
             except Exception as e:
                 self.error = f"{type(e).__name__}: {e}"
                 notes.append(f"U-Net failed ({self.error}); fallback used alone.")
+        if prob is None:        # fallback-only: stricter, validation-tuned settings (see FALLBACK_ONLY_PARAMS)
+            params = dict(params, **FALLBACK_ONLY_PARAMS)
+            thr_db = min(thr_db, FALLBACK_VV_THR_DB)
+        fb = (vv_lee < thr_db) & valid
         if _water_only:
             p = params
             return (((prob >= p["t_high"]) | ((prob >= p["t_low"]) & fb)) & valid) if prob is not None else fb
@@ -301,14 +387,44 @@ class FloodDetector:
             occ, sea = self.jrc_layers(transform, crs, valid.shape, notes)
             if occ is not None:
                 perm_sources.append("JRC Global Surface Water")
+        if transform is not None and crs is not None and str(crs).upper().endswith("4326"):
+            lon = transform.c + transform.a * valid.shape[1] / 2
+            lat = transform.f + transform.e * valid.shape[0] / 2
+            w_, s_, e_, n_ = PAKISTAN_BOX
+            if not (w_ <= lon <= e_ and s_ <= lat <= n_):
+                notes.append(f"WARNING: this location (lat {lat:.3f}, lon {lon:.3f}) is outside Pakistan. The model was "
+                             "trained on Pakistan floods, so check the coordinates and treat the result with care.")
         perm, seasonal, vzone = jrc_masks(occ, sea, valid, params, verdict_zone=True)
+        no_change = None
+        min_drop = params.get("change_min_drop_db")
         if ref_vv_lin is not None:
-            if ref_vv_lin.shape != valid.shape:
-                notes.append("Reference image has a different size from the flood image; it was ignored.")
+            same = ref_vv_lin.shape == valid.shape
+            common = float((np.isfinite(ref_vv_lin) & valid).sum()) / max(int(valid.sum()), 1) if same else 0.0
+            if not same:
+                notes.append("WARNING: the pre-flood image has a different size from the flood image; it was ignored.")
+            elif common < 0.2:
+                notes.append(f"WARNING: the pre-flood image does not overlap the flood image (only {100 * common:.0f}% in "
+                             "common); it was ignored.")
             else:
-                pre = self.detect(ref_vv_lin, ref_vh_lin, None, None, pixel_m, _water_only=True)
-                perm = perm | (pre & valid)
-                perm_sources.append("pre-flood reference image")
+                try:
+                    pre = self.detect(ref_vv_lin, ref_vh_lin, None, None, pixel_m, _water_only=True)
+                    if min_drop is None:             # original rule: water in the reference counts as permanent
+                        perm = perm | (pre & valid)
+                    else:
+                        # change rule (as Copernicus GFM / TU Wien): flood must be NEW water, i.e. clearly darker than
+                        # the dry-season image. Water-looking ground that was already dark is not flood.
+                        rvh = ref_vh_lin if ref_vh_lin is not None else synth_vh(ref_vv_lin, self.stats)
+                        rstack, rvalid = td.sar_stack(ref_vv_lin.astype("float32"), rvh.astype("float32"), enl=4.4)
+                        drop = rstack[2] - vv_lee
+                        no_change = valid & rvalid & ((pre & valid) | (drop < float(min_drop)))
+                        notes.append(f"Change check with the dry-season image: flood must be new water, at least "
+                                     f"{float(min_drop):g} dB darker than in the dry season.")
+                    perm_sources.append("pre-flood reference image")
+                    if common < 0.9:
+                        notes.append(f"The pre-flood image covers {100 * common:.0f}% of the flood image; the rest is "
+                                     "judged without it.")
+                except InputError as e:
+                    notes.append(f"WARNING: the pre-flood image could not be used ({e}); it was ignored.")
         if not perm_sources:
             notes.append("Permanent water NOT removed: give the image a location (GeoTIFF, world file or corner "
                          "coordinates) or a pre-flood reference image. All water is treated as possible flood.")
@@ -317,14 +433,26 @@ class FloodDetector:
             px_km2 = abs(transform.a * transform.e) * (111.32 ** 2) * np.cos(np.deg2rad(lat))
         else:
             px_km2 = (pixel_m / 1000) ** 2
-        d = decide(prob, fb, valid, perm, seasonal, params, px_km2, verdict_zone=vzone)
+        high, _hand = self.high_ground(transform, crs, valid.shape, params, notes)
+        d = decide(prob, fb, valid, perm, seasonal, params, px_km2, verdict_zone=vzone, high_ground=high,
+                   no_change=no_change)
+        if no_change is not None and d["stats"]["unchanged_px"]:
+            notes.append(f"{d['stats']['unchanged_px'] * px_km2:.2f} km² looked like water but was already as dark in the "
+                         "dry-season image (pond, dry sand or smooth bare soil, or radar shadow): not counted as flood.")
+        if high is not None and d["stats"]["high_ground_px"]:
+            notes.append(f"Terrain check: {d['stats']['high_ground_px'] * px_km2:.2f} km² of water-looking ground ignored "
+                         f"because it lies more than {params['hand_max_m']} m above the nearest river or lake.")
         st = d["stats"]
         nv = st["nvalid"]
         if prob is None:
             notes.append("Fallback-only result: confirm with a second source before acting on it.")
         flood_px = int(d["flood"].sum())
+        level, reason = verdict_level(d["verdict"], st["verdict_px"] * px_km2, st["verdict_px"] / nv,
+                                      st["zone_flood_px"] * px_km2, st["zone_flood_px"] / nv, params)
         return dict(
             verdict="FLOOD DETECTED" if d["verdict"] else "NO FLOOD DETECTED",
+            verdict_level=level, verdict_reason=reason,
+            river_corridor_flood_km2=round(st["zone_flood_px"] * px_km2, 2),
             mode=(("U-Net (single-polarisation model) + fallback (fused)" if single_pol and self.models_vv
                    else "U-Net + fallback (fused)") if prob is not None else "fallback only (radar threshold)"),
             flood_pct=round(100 * flood_px / nv, 2), flood_km2=round(flood_px * px_km2, 2),
@@ -332,6 +460,8 @@ class FloodDetector:
             flood_in_seasonal_zone_km2=round(st["seasonal_flood_px"] * px_km2, 2),
             verdict_flood_km2=round(st["verdict_px"] * px_km2, 2),
             possible_flood_pct=round(100 * st["possible_px"] / nv, 2),
+            high_ground_removed_km2=round(st.get("high_ground_px", 0) * px_km2, 2),
+            unchanged_km2=round(st.get("unchanged_px", 0) * px_km2, 2),
             permanent_water_km2=round(st["perm_px"] * px_km2, 2), seasonal_water_km2=round(st["seasonal_px"] * px_km2, 2),
             permanent_water_source=" + ".join(perm_sources) if perm_sources else "not removed",
             valid_pct=round(100 * valid.mean(), 1), vv_threshold_db=round(float(thr_db), 2),

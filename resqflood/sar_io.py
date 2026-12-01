@@ -22,6 +22,9 @@ TARGET_DEG = 0.00018          # ~20 m
 MAX_PIXELS = 36_000_000       # larger scenes are resampled more coarsely to fit in memory
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp", ".webp")
 WORLD_EXT = (".pgw", ".jgw", ".pngw", ".jpgw", ".wld", ".bpw")
+PIXEL_M_RANGE = (2.0, 500.0)  # plausible ground size of one pixel of a radar image or quick-look
+COARSE_M = 60.0               # above this, small floods are no longer visible: a warning is shown
+PAKISTAN_BOX = (60.0, 23.0, 78.0, 37.5)       # west, south, east, north
 
 
 class InputError(ValueError):
@@ -112,14 +115,33 @@ def expand_safe_zip(path):
 
 
 # ------------------------------------------------------------------ rasters
+def is_label_file(path):
+    """True for a label / mask GeoTIFF (uint8, bands such as water / flood / valid, values 0, 1, 255)."""
+    try:
+        import rasterio
+        with rasterio.open(str(path)) as s:
+            if s.dtypes[0] != "uint8":
+                return False
+            desc = [(d or "").lower() for d in s.descriptions]
+            if any(("vv" in d or "vh" in d) for d in desc):
+                return False
+            small = s.read(out_shape=(s.count, min(s.height, 256), min(s.width, 256)))
+        return any(k in d for d in desc for k in ("water", "flood", "label", "mask", "valid")) or \
+            bool(np.isin(small, (0, 1, 255)).all() and np.unique(small).size >= 2)
+    except Exception:
+        return False
+
+
 def load_geotiff(paths):
     import rasterio
     from rasterio.warp import Resampling, calculate_default_transform, reproject
     paths = [str(p) for p in paths]
     notes = []
+    named = True               # False when neither band names nor file names say which band is VV and which VH
     if len(paths) >= 2:
         srcs = paths if paths[0].startswith("/vsizip/") else \
             sorted(paths, key=lambda p: ("vh" in Path(p).name.lower() or "hv" in Path(p).name.lower(), p))   # VV first
+        named = paths[0].startswith("/vsizip/") or any(k in Path(p).name.lower() for p in paths for k in ("vv", "vh", "hh", "hv"))
         bands = [(srcs[0], 1), (srcs[1], 1)]
         notes.append(f"VV = {Path(srcs[0]).name}, VH = {Path(srcs[1]).name}")
     else:
@@ -127,11 +149,19 @@ def load_geotiff(paths):
             n = s.count
             desc = [(d or "").lower() for d in s.descriptions]
             dt = s.dtypes[0]
+            small = s.read(out_shape=(n, min(s.height, 256), min(s.width, 256))) if dt == "uint8" else None
         has_pol = any(("vv" in d or "vh" in d) for d in desc)
+        label_names = any(k in d for d in desc for k in ("water", "flood", "label", "mask", "valid"))
+        if not has_pol and small is not None and (label_names or (np.isin(small, (0, 1, 255)).all() and np.unique(small).size >= 2)):
+            # e.g. 01_chips/<dataset>/labels/<chip>.tif, which has the same file name as the radar chip in sar/
+            raise InputError(f"{Path(paths[0]).name} is a LABEL / mask file (bands: {', '.join(d for d in desc if d) or n}; "
+                             "values 0, 1, 255), not a radar image. It holds the ground truth for a chip. Upload the "
+                             "radar chip with the same name from the 'sar' folder instead (…/01_chips/<dataset>/sar/).")
         if n >= 3 and not has_pol:
             raise InputError(f"{Path(paths[0]).name} has {n} bands ({dt}) and no VV/VH band names: it looks like an "
                              "OPTICAL image (e.g. RGB / Sentinel-2 / Landsat). This detector reads RADAR (Sentinel-1) "
                              "backscatter; please give a Sentinel-1 VV/VH image.")
+        named = has_pol
         if n >= 2:
             vv_i = next((i for i, d in enumerate(desc) if "vv" in d), 0) + 1
             vh_i = next((i for i, d in enumerate(desc) if "vh" in d), 1) + 1
@@ -203,8 +233,18 @@ def load_geotiff(paths):
     vv = out[0]
     vh = out[1] if len(out) > 1 else None
     if vh is not None and vh.shape != vv.shape:
-        notes.append("VV and VH grids differ; VH ignored")
+        notes.append("WARNING: the VV and VH images have different sizes; VH was ignored (single-polarisation mode).")
         vh = None
+    if vh is not None and not named:
+        # Cross-polarised VH is several dB weaker than VV over land and water. Without band or file names the
+        # order is checked from the data, because a swapped pair makes dry land look like water.
+        both = np.isfinite(vv) & np.isfinite(vh)
+        if both.sum() > 100:
+            diff = float(np.median(10 * np.log10(vv[both])) - np.median(10 * np.log10(vh[both])))
+            if diff < -2.0:
+                vv, vh = vh, vv
+                notes.append(f"WARNING: the two bands looked swapped (band 1 was {abs(diff):.1f} dB weaker than band 2, as VH "
+                             "is); they were used as VH, VV. Name the bands or files VV / VH to avoid this.")
     if crs is None:
         T = None
     return dict(vv=vv, vh=vh, transform=T, crs=crs, kind="raster", notes=notes)
@@ -223,10 +263,46 @@ def parse_location(text):
         return ("bbox", nums)
     if len(nums) == 2:
         lat, lon = nums
+        if 90 < abs(lat) <= 180 and abs(lon) <= 90:      # longitude typed first: unambiguous, so it is accepted
+            lat, lon = lon, lat
         if not (-90 <= lat <= 90 and -180 <= lon <= 180):
             raise InputError("centre point must be: latitude, longitude (degrees)")
         return ("center", (lat, lon))
     raise InputError("location: give 4 numbers (west south east north) or 2 numbers (latitude, longitude)")
+
+
+def _in_pakistan(lon, lat):
+    w, s, e, n = PAKISTAN_BOX
+    return w <= lon <= e and s <= lat <= n
+
+
+def fix_location_order(loc):
+    """Latitude and longitude typed in the wrong order are a common mistake. If the location as typed is outside
+    Pakistan but the swapped reading is inside, the swapped reading is used. Returns (loc, note or None)."""
+    if loc is None or loc[0] not in ("bbox", "center"):
+        return loc, None
+    if loc[0] == "bbox":
+        a, b, c, d = loc[1]
+        if not _in_pakistan((a + c) / 2, (b + d) / 2) and _in_pakistan((b + d) / 2, (a + c) / 2):
+            return ("bbox", [b, a, d, c]), ("WARNING: the corners looked swapped (latitude before longitude); they were "
+                                            f"read as west {b}, south {a}, east {d}, north {c}.")
+        return loc, None
+    lat, lon = loc[1]
+    if not _in_pakistan(lon, lat) and -90 <= lon <= 90 and _in_pakistan(lat, lon):
+        return ("center", (lon, lat)), ("WARNING: the centre point looked swapped (longitude before latitude); it was "
+                                         f"read as latitude {lon}, longitude {lat}.")
+    return loc, None
+
+
+def _check_pixel_m(px, what):
+    lo, hi = PIXEL_M_RANGE
+    try:
+        px = float(px)
+    except (TypeError, ValueError):
+        raise InputError(f"{what}: the pixel size is not a number.")
+    if not np.isfinite(px) or not (lo <= px <= hi):
+        raise InputError(f"{what} gives pixels of {px:.4g} m. Sentinel-1 images have 10 to 40 m pixels (quick-looks up "
+                         f"to a few hundred metres), so a value between {lo:g} and {hi:g} m is expected. Check the numbers.")
 
 
 def _sidecar_location(path):
@@ -279,12 +355,20 @@ def load_image(path, pixel_m=20.0, location=None):
     from rasterio.transform import from_bounds, from_origin
     from rasterio.warp import Resampling, reproject
     g, notes = _read_grey(path)
+    pixel_m = 20.0 if pixel_m in (None, "") else pixel_m
     loc = parse_location(location) if isinstance(location, str) else location
     if loc is None:
         loc = _sidecar_location(path)
         if loc:
             notes.append(f"Location read from a sidecar file ({loc[0]})")
+    loc, swap_note = fix_location_order(loc)
+    if swap_note:
+        notes.append(swap_note)
     H0, W0 = g.shape
+    if loc is None or loc[0] == "center":
+        _check_pixel_m(pixel_m, "The pixel size typed for this image")
+        pixel_m = float(pixel_m)
+    notes.append("A PNG/JPG is assumed to be a grey Sentinel-1 radar image; the detector cannot verify that.")
     if loc is not None:
         if loc[0] == "world":
             T = loc[1]
@@ -298,6 +382,10 @@ def load_image(path, pixel_m=20.0, location=None):
             notes.append(f"Image centred on {lat:.5f}, {lon:.5f} with {pixel_m:.0f} m pixels")
         else:
             w, s, e, n = loc[1]
+        px = (e - w) * 111320 * float(np.cos(np.deg2rad((s + n) / 2))) / W0
+        _check_pixel_m(px, f"This location (W {w:g}, S {s:g}, E {e:g}, N {n:g}) for an image {W0} pixels wide")
+        if px > COARSE_M:
+            notes.append(f"WARNING: coarse image ({px:.0f} m pixels). Floods smaller than a few pixels cannot be seen.")
         g8 = np.nan_to_num(g, nan=0)
         lin, unit = _to_linear(g8.astype("uint8"), "uint8")
         lin[~np.isfinite(g)] = np.nan

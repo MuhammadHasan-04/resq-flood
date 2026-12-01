@@ -81,6 +81,11 @@ def pre_key(name):
     return PRE_RE.sub(r"\1", norm_key(name)).strip("_-. ")
 
 
+def _same_file(a, b):
+    a, b = Path(a), Path(b)
+    return a.stat().st_size == b.stat().st_size and a.read_bytes() == b.read_bytes()
+
+
 def stage(files, workdir):
     """Copy uploads into one folder (so sidecar files sit next to their image)."""
     out = []
@@ -88,6 +93,11 @@ def stage(files, workdir):
     for f in files or []:
         src = Path(f if isinstance(f, str) else f.name)
         dst = Path(workdir) / src.name
+        if dst.exists() and not _same_file(src, dst):
+            k = 2           # two different uploads with one name (from different folders): keep both
+            while (Path(workdir) / f"{src.stem}_{k}{src.suffix}").exists():
+                k += 1
+            dst = Path(workdir) / f"{src.stem}_{k}{src.suffix}"
         if not dst.exists():
             shutil.copy(src, dst)
         out.append(dst)
@@ -200,16 +210,27 @@ class App:
         d = self.det()
         d.tta = tta
         t0 = time.time()
+        pixel_m = 20.0 if pixel_m in (None, "") else pixel_m
         data = load_any(scene["files"], pixel_m, location or None)
+        pixel_m = float(pixel_m)
         rvv = rvh = None
         if ref:
-            r = load_any(ref["files"], pixel_m, location or None)
-            rvv, rvh, note = align_to(r, data)
-            data["notes"].append(f"Pre-flood image '{ref['name']}' used. {note}")
+            try:        # a bad pre-flood image must not stop the flood image from being analysed
+                r = load_any(ref["files"], pixel_m, location or None)
+                rvv, rvh, note = align_to(r, data)
+                data["notes"].append(f"Pre-flood image '{ref['name']}' used. {note}")
+            except InputError as e:
+                rvv = rvh = None
+                data["notes"].append(f"WARNING: the pre-flood image '{ref['name']}' could not be used and was ignored: {e}")
         res = d.detect(data["vv"], data["vh"], data["transform"], data["crs"], pixel_m=pixel_m,
                        ref_vv_lin=rvv, ref_vh_lin=rvh)
         res["notes"] = data["notes"] + res["notes"]
         res["seconds"] = round(time.time() - t0, 1)
+        res["bounds"] = None            # west, south, east, north (degrees) when the image has a location
+        res["transform"], res["crs"] = data["transform"], data["crs"]
+        if data["transform"] is not None:
+            from rasterio.transform import array_bounds
+            res["bounds"] = [round(float(x), 6) for x in array_bounds(*res["classes"].shape, data["transform"])]
         if outdir:
             render.save(res, outdir, data["transform"], data["crs"], name=re.sub(r"[^\w\-.]", "_", scene["name"]))
         return res
