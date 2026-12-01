@@ -1,0 +1,22 @@
+{
+  "val": {
+    "chips": 207,
+    "single image": 0.7171970074497305,
+    "before + after": 0.7166574303060221
+  },
+  "test": {
+    "chips": 50,
+    "single image": 0.9040797219015306,
+    "before + after": 0.894081919746569
+  },
+  "test_unseen_2025": {
+    "chips": 231,
+    "single image": 0.7905705000581925,
+    "before + after": 0.8327991860612998
+  },
+  "test_extra_2024": {
+    "chips": 41,
+    "single image": 0.7492141349833116,
+    "before + after": 0.7515834816025391
+  }
+}
