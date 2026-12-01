@@ -1,0 +1,526 @@
+{
+  "model": "runs/M2/best_model.json",
+  "tta": true,
+  "vv_threshold_db": -15.0,
+  "params": {
+    "t_high": 0.4,
+    "t_low": 0.2,
+    "seasonal_occ": 50,
+    "seasonal_as_class": true,
+    "verdict_buffer_px": 2,
+    "verdict_exclude_seasonal": true,
+    "verdict_seasonal_occ": 25,
+    "min_blob_px": 25,
+    "min_frac": 0.04,
+    "min_km2": 2.0,
+    "perm_occ": 80
+  },
+  "splits": {
+    "val": {
+      "n_chips": 71,
+      "tuned_detector": {
+        "flood_iou": 0.7584,
+        "flood_f1": 0.8626,
+        "flood_precision": 0.8472,
+        "flood_recall": 0.8785,
+        "water_iou": 0.7642,
+        "chip_accuracy": 0.9155,
+        "balanced_accuracy": 0.9108,
+        "flood_chips_found": "47/51",
+        "no_flood_chips_correct": "18/20",
+        "river_only_chips_correct": "1/1"
+      },
+      "unet_alone": {
+        "flood_iou": 0.7561,
+        "flood_f1": 0.8611,
+        "flood_precision": 0.8464,
+        "flood_recall": 0.8764,
+        "water_iou": 0.7617
+      },
+      "strict_and": {
+        "flood_iou": 0.6619,
+        "flood_f1": 0.7965,
+        "flood_precision": 0.918,
+        "flood_recall": 0.7034,
+        "water_iou": 0.6675
+      },
+      "fallback_only": {
+        "flood_iou": 0.5913,
+        "flood_f1": 0.7432,
+        "flood_precision": 0.9422,
+        "flood_recall": 0.6136,
+        "water_iou": 0.596
+      }
+    },
+    "test": {
+      "n_chips": 75,
+      "tuned_detector": {
+        "flood_iou": 0.9002,
+        "flood_f1": 0.9475,
+        "flood_precision": 0.9323,
+        "flood_recall": 0.9632,
+        "water_iou": 0.9013,
+        "chip_accuracy": 0.9867,
+        "balanced_accuracy": 0.9932,
+        "flood_chips_found": "72/73",
+        "no_flood_chips_correct": "2/2",
+        "river_only_chips_correct": "0/0"
+      },
+      "unet_alone": {
+        "flood_iou": 0.9005,
+        "flood_f1": 0.9476,
+        "flood_precision": 0.9321,
+        "flood_recall": 0.9637,
+        "water_iou": 0.9013
+      },
+      "strict_and": {
+        "flood_iou": 0.8306,
+        "flood_f1": 0.9075,
+        "flood_precision": 0.976,
+        "flood_recall": 0.848,
+        "water_iou": 0.8318
+      },
+      "fallback_only": {
+        "flood_iou": 0.7684,
+        "flood_f1": 0.869,
+        "flood_precision": 0.9847,
+        "flood_recall": 0.7777,
+        "water_iou": 0.7698
+      }
+    },
+    "test_dadu_district": {
+      "n_chips": 36,
+      "tuned_detector": {
+        "flood_iou": 0.9266,
+        "flood_f1": 0.9619,
+        "flood_precision": 0.9454,
+        "flood_recall": 0.979,
+        "water_iou": 0.9279,
+        "chip_accuracy": 0.9722,
+        "balanced_accuracy": 0.9853,
+        "flood_chips_found": "33/34",
+        "no_flood_chips_correct": "2/2",
+        "river_only_chips_correct": "0/0"
+      },
+      "unet_alone": {
+        "flood_iou": 0.9271,
+        "flood_f1": 0.9622,
+        "flood_precision": 0.9452,
+        "flood_recall": 0.9797,
+        "water_iou": 0.9278
+      },
+      "strict_and": {
+        "flood_iou": 0.8819,
+        "flood_f1": 0.9373,
+        "flood_precision": 0.9812,
+        "flood_recall": 0.8971,
+        "water_iou": 0.8828
+      },
+      "fallback_only": {
+        "flood_iou": 0.8374,
+        "flood_f1": 0.9115,
+        "flood_precision": 0.9884,
+        "flood_recall": 0.8458,
+        "water_iou": 0.8384
+      }
+    },
+    "test_external_s1f_hand": {
+      "n_chips": 28,
+      "tuned_detector": {
+        "flood_iou": 0.1871,
+        "flood_f1": 0.3152,
+        "flood_precision": 0.41,
+        "flood_recall": 0.2559,
+        "water_iou": 0.3172,
+        "chip_accuracy": 0.5714,
+        "balanced_accuracy": 0.5714,
+        "flood_chips_found": "4/14",
+        "no_flood_chips_correct": "12/14",
+        "river_only_chips_correct": "3/3"
+      },
+      "unet_alone": {
+        "flood_iou": 0.1841,
+        "flood_f1": 0.311,
+        "flood_precision": 0.4208,
+        "flood_recall": 0.2466,
+        "water_iou": 0.3058
+      },
+      "strict_and": {
+        "flood_iou": 0.1752,
+        "flood_f1": 0.2981,
+        "flood_precision": 0.4167,
+        "flood_recall": 0.2321,
+        "water_iou": 0.2969
+      },
+      "fallback_only": {
+        "flood_iou": 0.1602,
+        "flood_f1": 0.2761,
+        "flood_precision": 0.3091,
+        "flood_recall": 0.2496,
+        "water_iou": 0.2724
+      }
+    },
+    "val_dry": {
+      "n_chips": 52,
+      "tuned_detector": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.115,
+        "chip_accuracy": 0.9808,
+        "balanced_accuracy": 0.4904,
+        "flood_chips_found": "0/0",
+        "no_flood_chips_correct": "51/52",
+        "river_only_chips_correct": "8/9"
+      },
+      "unet_alone": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.09
+      },
+      "strict_and": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.074
+      },
+      "fallback_only": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 1.284
+      }
+    },
+    "test_dry": {
+      "n_chips": 50,
+      "tuned_detector": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.657,
+        "chip_accuracy": 0.96,
+        "balanced_accuracy": 0.48,
+        "flood_chips_found": "0/0",
+        "no_flood_chips_correct": "48/50",
+        "river_only_chips_correct": "7/7"
+      },
+      "unet_alone": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.497
+      },
+      "strict_and": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.491
+      },
+      "fallback_only": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 2.829
+      }
+    },
+    "river_only_pre_flood (test+other areas)": {
+      "n_chips": 20,
+      "tuned_detector": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 1.832,
+        "chip_accuracy": 0.95,
+        "balanced_accuracy": 0.475,
+        "flood_chips_found": "0/0",
+        "no_flood_chips_correct": "19/20",
+        "river_only_chips_correct": "19/20"
+      },
+      "unet_alone": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 2.235
+      },
+      "strict_and": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 1.8
+      },
+      "fallback_only": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 2.765
+      }
+    },
+    "VV only \u00b7 val": {
+      "n_chips": 71,
+      "tuned_detector": {
+        "flood_iou": 0.7449,
+        "flood_f1": 0.8538,
+        "flood_precision": 0.8456,
+        "flood_recall": 0.8622,
+        "water_iou": 0.7501,
+        "chip_accuracy": 0.9296,
+        "balanced_accuracy": 0.9358,
+        "flood_chips_found": "47/51",
+        "no_flood_chips_correct": "19/20",
+        "river_only_chips_correct": "1/1"
+      },
+      "unet_alone": {
+        "flood_iou": 0.7449,
+        "flood_f1": 0.8538,
+        "flood_precision": 0.825,
+        "flood_recall": 0.8847,
+        "water_iou": 0.7501
+      },
+      "strict_and": {
+        "flood_iou": 0.6584,
+        "flood_f1": 0.794,
+        "flood_precision": 0.9171,
+        "flood_recall": 0.7001,
+        "water_iou": 0.6641
+      },
+      "fallback_only": {
+        "flood_iou": 0.5913,
+        "flood_f1": 0.7432,
+        "flood_precision": 0.9422,
+        "flood_recall": 0.6136,
+        "water_iou": 0.596
+      }
+    },
+    "VV only \u00b7 val_dry": {
+      "n_chips": 52,
+      "tuned_detector": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.123,
+        "chip_accuracy": 1.0,
+        "balanced_accuracy": 0.5,
+        "flood_chips_found": "0/0",
+        "no_flood_chips_correct": "52/52",
+        "river_only_chips_correct": "9/9"
+      },
+      "unet_alone": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.171
+      },
+      "strict_and": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.16
+      },
+      "fallback_only": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 1.284
+      }
+    },
+    "VV only \u00b7 test": {
+      "n_chips": 75,
+      "tuned_detector": {
+        "flood_iou": 0.895,
+        "flood_f1": 0.9446,
+        "flood_precision": 0.9309,
+        "flood_recall": 0.9586,
+        "water_iou": 0.8961,
+        "chip_accuracy": 0.9867,
+        "balanced_accuracy": 0.9932,
+        "flood_chips_found": "72/73",
+        "no_flood_chips_correct": "2/2",
+        "river_only_chips_correct": "0/0"
+      },
+      "unet_alone": {
+        "flood_iou": 0.8922,
+        "flood_f1": 0.943,
+        "flood_precision": 0.92,
+        "flood_recall": 0.9673,
+        "water_iou": 0.8931
+      },
+      "strict_and": {
+        "flood_iou": 0.8302,
+        "flood_f1": 0.9072,
+        "flood_precision": 0.9753,
+        "flood_recall": 0.848,
+        "water_iou": 0.8314
+      },
+      "fallback_only": {
+        "flood_iou": 0.7684,
+        "flood_f1": 0.869,
+        "flood_precision": 0.9847,
+        "flood_recall": 0.7777,
+        "water_iou": 0.7698
+      }
+    },
+    "VV only \u00b7 test_dadu_district": {
+      "n_chips": 36,
+      "tuned_detector": {
+        "flood_iou": 0.9268,
+        "flood_f1": 0.962,
+        "flood_precision": 0.9497,
+        "flood_recall": 0.9747,
+        "water_iou": 0.9281,
+        "chip_accuracy": 0.9722,
+        "balanced_accuracy": 0.9853,
+        "flood_chips_found": "33/34",
+        "no_flood_chips_correct": "2/2",
+        "river_only_chips_correct": "0/0"
+      },
+      "unet_alone": {
+        "flood_iou": 0.9243,
+        "flood_f1": 0.9606,
+        "flood_precision": 0.941,
+        "flood_recall": 0.9811,
+        "water_iou": 0.925
+      },
+      "strict_and": {
+        "flood_iou": 0.8818,
+        "flood_f1": 0.9372,
+        "flood_precision": 0.9811,
+        "flood_recall": 0.897,
+        "water_iou": 0.8827
+      },
+      "fallback_only": {
+        "flood_iou": 0.8374,
+        "flood_f1": 0.9115,
+        "flood_precision": 0.9884,
+        "flood_recall": 0.8458,
+        "water_iou": 0.8384
+      }
+    },
+    "VV only \u00b7 test_dry": {
+      "n_chips": 50,
+      "tuned_detector": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.618,
+        "chip_accuracy": 0.96,
+        "balanced_accuracy": 0.48,
+        "flood_chips_found": "0/0",
+        "no_flood_chips_correct": "48/50",
+        "river_only_chips_correct": "7/7"
+      },
+      "unet_alone": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.715
+      },
+      "strict_and": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 0.707
+      },
+      "fallback_only": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 2.829
+      }
+    },
+    "VV only \u00b7 river_only_pre_flood (test+other areas)": {
+      "n_chips": 20,
+      "tuned_detector": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 1.038,
+        "chip_accuracy": 1.0,
+        "balanced_accuracy": 0.5,
+        "flood_chips_found": "0/0",
+        "no_flood_chips_correct": "20/20",
+        "river_only_chips_correct": "20/20"
+      },
+      "unet_alone": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 1.658
+      },
+      "strict_and": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 1.474
+      },
+      "fallback_only": {
+        "flood_iou": NaN,
+        "flood_f1": NaN,
+        "flood_precision": NaN,
+        "flood_recall": NaN,
+        "water_iou": NaN,
+        "false_flood_pct": 2.765
+      }
+    }
+  },
+  "params_vv_only": {
+    "t_high": 0.5,
+    "t_low": 0.5,
+    "seasonal_occ": 50,
+    "seasonal_as_class": true,
+    "verdict_buffer_px": 0,
+    "verdict_exclude_seasonal": true,
+    "verdict_seasonal_occ": 25,
+    "min_blob_px": 25,
+    "min_frac": 0.04,
+    "min_km2": 2.0,
+    "perm_occ": 80
+  },
+  "vv_threshold_db_vv_only": -15.0
+}
