@@ -1,0 +1,23 @@
+{
+  "params": {
+    "t_high": 0.7,
+    "t_low": 0.5,
+    "seasonal_occ": 50,
+    "seasonal_as_class": true,
+    "verdict_buffer_px": 0,
+    "verdict_exclude_seasonal": true,
+    "verdict_seasonal_occ": 25,
+    "min_blob_px": 25,
+    "min_frac": 0.04,
+    "min_km2": 4.0,
+    "perm_occ": 80
+  },
+  "vv_threshold_db": -14.0,
+  "chosen_on": "validation split only",
+  "val_flood_iou": 0.6284,
+  "val_chip": {
+    "balanced_accuracy": 0.8325,
+    "chip_accuracy": 0.8346,
+    "river_only_correct": "18/20"
+  }
+}
