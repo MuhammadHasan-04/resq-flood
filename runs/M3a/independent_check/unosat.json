@@ -1,0 +1,87 @@
+{
+  "results": {
+    "UNOSAT Sentinel-2, 31 Aug (optical, 1 day later)": {
+      "model (all analysed pixels)": {
+        "csi": 0.7649,
+        "csi_95": [
+          0.728,
+          0.7965
+        ],
+        "precision": 0.9511,
+        "recall": 0.7962,
+        "chips": 135,
+        "flood_px_ref": 4359948,
+        "px": 7568725
+      },
+      "model (pixels TU Wien could judge)": {
+        "csi": 0.7907,
+        "csi_95": [
+          0.7559,
+          0.8222
+        ],
+        "precision": 0.9758,
+        "recall": 0.8065,
+        "chips": 120,
+        "flood_px_ref": 3640022,
+        "px": 5433640
+      },
+      "TU Wien label 30 Aug (same pixels)": {
+        "csi": 0.826,
+        "csi_95": [
+          0.7959,
+          0.8528
+        ],
+        "precision": 0.9751,
+        "recall": 0.8439,
+        "chips": 120,
+        "flood_px_ref": 3640022,
+        "px": 5433640
+      }
+    },
+    "UNOSAT Landsat-8, 29 Aug (optical, 1 day earlier)": {
+      "model (all analysed pixels)": null,
+      "model (pixels TU Wien could judge)": null,
+      "TU Wien label 30 Aug (same pixels)": null
+    },
+    "UNOSAT Sentinel-1, 27 Aug (other radar algorithm, 3 days earlier)": {
+      "model (all analysed pixels)": {
+        "csi": 0.6746,
+        "csi_95": [
+          0.6415,
+          0.7058
+        ],
+        "precision": 0.7219,
+        "recall": 0.9115,
+        "chips": 271,
+        "flood_px_ref": 4712589,
+        "px": 16431492
+      },
+      "model (pixels TU Wien could judge)": {
+        "csi": 0.7196,
+        "csi_95": [
+          0.6867,
+          0.7501
+        ],
+        "precision": 0.766,
+        "recall": 0.9224,
+        "chips": 231,
+        "flood_px_ref": 3678132,
+        "px": 10252261
+      },
+      "TU Wien label 30 Aug (same pixels)": {
+        "csi": 0.7251,
+        "csi_95": [
+          0.6924,
+          0.7558
+        ],
+        "precision": 0.7545,
+        "recall": 0.949,
+        "chips": 231,
+        "flood_px_ref": 3678132,
+        "px": 10252261
+      }
+    }
+  },
+  "scene_flood_km2": 2163.89,
+  "mode": "U-Net + fallback (fused)"
+}
