@@ -1,0 +1,20 @@
+{
+  "verdict": "FLOOD DETECTED",
+  "mode": "U-Net + fallback (fused)",
+  "flood_km2": 1.91,
+  "flood_pct": 8.66,
+  "confirmed_by_both_pct": 7.49,
+  "verdict_flood_km2": 1.86,
+  "flood_in_seasonal_zone_km2": 0.0,
+  "possible_flood_pct": 0.84,
+  "permanent_water_km2": 0.0,
+  "seasonal_water_km2": 0.0,
+  "permanent_water_source": "JRC Global Surface Water",
+  "valid_pct": 100.0,
+  "vv_threshold_db": -14.0,
+  "unet_thresholds": {
+    "t_high": 0.4,
+    "t_low": 0.3
+  },
+  "notes": []
+}
