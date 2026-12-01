@@ -1,0 +1,104 @@
+{
+  "by_set": {
+    "test_unseen_2025": {
+      "chips": 240,
+      "verdict_correct": "212/240",
+      "verdict_acc": 0.8833,
+      "csi": 0.7973,
+      "csi_95": [
+        0.7757,
+        0.816
+      ],
+      "precision": 0.9812,
+      "recall": 0.8097
+    },
+    "test_extra_2024": {
+      "chips": 42,
+      "verdict_correct": "42/42",
+      "verdict_acc": 1.0,
+      "csi": 0.7506,
+      "csi_95": [
+        0.7178,
+        0.7813
+      ],
+      "precision": 0.7993,
+      "recall": 0.925
+    },
+    "val": {
+      "chips": 232,
+      "verdict_correct": "215/232",
+      "verdict_acc": 0.9267,
+      "csi": 0.7286,
+      "csi_95": [
+        0.704,
+        0.7534
+      ],
+      "precision": 0.8085,
+      "recall": 0.8805
+    }
+  },
+  "by_year": {
+    "val \u00b7 2022": {
+      "chips": 71,
+      "verdict_correct": "65/71",
+      "verdict_acc": 0.9155,
+      "csi": 0.7532,
+      "csi_95": [
+        0.6869,
+        0.8081
+      ],
+      "precision": 0.8911,
+      "recall": 0.8295
+    },
+    "val \u00b7 2023": {
+      "chips": 161,
+      "verdict_correct": "150/161",
+      "verdict_acc": 0.9317,
+      "csi": 0.7219,
+      "csi_95": [
+        0.6945,
+        0.7468
+      ],
+      "precision": 0.7878,
+      "recall": 0.8962
+    }
+  },
+  "by_province": {
+    "Balochistan": {
+      "chips": 29,
+      "verdict_correct": "29/29",
+      "verdict_acc": 1.0,
+      "csi": 0.7693,
+      "csi_95": [
+        0.7112,
+        0.8112
+      ],
+      "precision": 0.8199,
+      "recall": 0.9258
+    },
+    "Punjab": {
+      "chips": 304,
+      "verdict_correct": "269/304",
+      "verdict_acc": 0.8849,
+      "csi": 0.7724,
+      "csi_95": [
+        0.7512,
+        0.7915
+      ],
+      "precision": 0.9366,
+      "recall": 0.815
+    },
+    "Sindh": {
+      "chips": 181,
+      "verdict_correct": "171/181",
+      "verdict_acc": 0.9448,
+      "csi": 0.7571,
+      "csi_95": [
+        0.7315,
+        0.7809
+      ],
+      "precision": 0.8414,
+      "recall": 0.8831
+    }
+  }
+}

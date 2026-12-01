@@ -1,0 +1,134 @@
+{
+  "by_set": {
+    "test": {
+      "chips": 75,
+      "verdict_correct": "74/75",
+      "verdict_acc": 0.9867,
+      "csi": 0.9008,
+      "csi_95": [
+        0.8794,
+        0.9186
+      ],
+      "precision": 0.9586,
+      "recall": 0.9372
+    },
+    "test_unseen_2025": {
+      "chips": 239,
+      "verdict_correct": "229/239",
+      "verdict_acc": 0.9582,
+      "csi": 0.8522,
+      "csi_95": [
+        0.834,
+        0.867
+      ],
+      "precision": 0.9454,
+      "recall": 0.8962
+    },
+    "test_extra_2024": {
+      "chips": 42,
+      "verdict_correct": "40/42",
+      "verdict_acc": 0.9524,
+      "csi": 0.8564,
+      "csi_95": [
+        0.8279,
+        0.8798
+      ],
+      "precision": 0.8882,
+      "recall": 0.9599
+    },
+    "val": {
+      "chips": 232,
+      "verdict_correct": "209/232",
+      "verdict_acc": 0.9009,
+      "csi": 0.7965,
+      "csi_95": [
+        0.772,
+        0.8201
+      ],
+      "precision": 0.8619,
+      "recall": 0.913
+    },
+    "test_external_s1f_hand": {
+      "chips": 28,
+      "verdict_correct": "15/28",
+      "verdict_acc": 0.5357,
+      "csi": 0.1644,
+      "csi_95": [
+        0.0758,
+        0.3029
+      ],
+      "precision": 0.5834,
+      "recall": 0.1863
+    },
+    "test_dry": {
+      "chips": 50,
+      "verdict_correct": "45/50",
+      "verdict_acc": 0.9,
+      "false_flood_pct": 1.028
+    }
+  },
+  "by_year": {
+    "val \u00b7 2022": {
+      "chips": 71,
+      "verdict_correct": "65/71",
+      "verdict_acc": 0.9155,
+      "csi": 0.7532,
+      "csi_95": [
+        0.6869,
+        0.8081
+      ],
+      "precision": 0.8911,
+      "recall": 0.8295
+    },
+    "val \u00b7 2023": {
+      "chips": 161,
+      "verdict_correct": "144/161",
+      "verdict_acc": 0.8944,
+      "csi": 0.811,
+      "csi_95": [
+        0.7825,
+        0.8352
+      ],
+      "precision": 0.8533,
+      "recall": 0.9424
+    }
+  },
+  "by_province": {
+    "Balochistan": {
+      "chips": 30,
+      "verdict_correct": "30/30",
+      "verdict_acc": 1.0,
+      "csi": 0.8355,
+      "csi_95": [
+        0.7667,
+        0.8847
+      ],
+      "precision": 0.8705,
+      "recall": 0.9541
+    },
+    "Punjab": {
+      "chips": 303,
+      "verdict_correct": "280/303",
+      "verdict_acc": 0.9241,
+      "csi": 0.8373,
+      "csi_95": [
+        0.8216,
+        0.8521
+      ],
+      "precision": 0.9289,
+      "recall": 0.8946
+    },
+    "Sindh": {
+      "chips": 255,
+      "verdict_correct": "242/255",
+      "verdict_acc": 0.949,
+      "csi": 0.8639,
+      "csi_95": [
+        0.8459,
+        0.8795
+      ],
+      "precision": 0.9226,
+      "recall": 0.9314
+    }
+  }
+}
