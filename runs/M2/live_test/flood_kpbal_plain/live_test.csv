@@ -1,0 +1,8 @@
+place,province,lat,lon,pass_time,platform,orbit,age_days,valid_pct,verdict,flood_km2,counted_km2,permanent_km2,seasonal_km2,dry_dark_km2,shift_note,download_s,gfm_flood_km2,csi,gfm_says_flood,tp,fp,fn,seconds
+Dera Ismail Khan 2022-08-29,Khyber Pakhtunkhwa,31.83,70.9,2022-08-29T13:21:17Z,SENTINEL-1A,ascending 71,1544.1,100.0,FLOOD DETECTED,15.22,2.27,3.4,5.88,0.0,,0.0,4.0,0.515,True,9571,8599,427,11.4
+Jhal Magsi 2022-07-22,Balochistan,28.28,67.45,2022-07-22T13:36:45Z,SENTINEL-1A,ascending 42,1582.1,100.0,FLOOD DETECTED,55.47,55.26,0.0,0.0,0.0,,0.0,8.07,0.356,True,19468,34556,713,8.0
+Dera Murad Jamali 2022-08-22,Balochistan,28.55,68.22,2022-08-22T13:28:36Z,SENTINEL-1A,ascending 144,1551.1,100.0,FLOOD DETECTED,57.47,56.39,0.34,0.28,0.0,,0.0,43.31,0.686,True,108189,49452,84,11.1
+Dera Allah Yar 2022-08-30,Balochistan,28.37,68.35,2022-08-30T01:25:38Z,SENTINEL-1A,descending 78,1543.6,100.0,FLOOD DETECTED,69.7,68.71,0.11,0.01,0.0,,0.0,67.56,0.88,True,168615,22767,288,9.8
+Dera Ismail Khan 2025-07-08,Khyber Pakhtunkhwa,31.83,70.9,2025-07-08T13:21:10Z,sentinel-1a,ascending 71,500.1,100.0,NO FLOOD DETECTED,15.23,1.81,3.36,6.08,0.0,,0.0,4.87,0.685,True,11670,4862,498,13.5
+Jhal Magsi 2024-08-31,Balochistan,28.28,67.45,2024-08-31T01:25:39Z,SENTINEL-1A,descending 78,811.6,100.0,FLOOD DETECTED,37.14,36.77,0.0,0.0,0.0,,0.0,6.87,0.466,True,16587,18386,598,12.8
+Dera Allah Yar 2024-08-19,Balochistan,28.37,68.35,2024-08-19T01:25:39Z,SENTINEL-1A,descending 78,823.6,100.0,FLOOD DETECTED,11.73,10.41,0.08,0.0,0.0,,0.0,3.79,0.322,True,9389,19657,91,7.1
