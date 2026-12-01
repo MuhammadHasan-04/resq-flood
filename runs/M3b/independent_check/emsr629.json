@@ -1,0 +1,154 @@
+{
+  "results": {
+    "AOI01 Larkana": {
+      "model vs EMS SPOT map": {
+        "csi": 0.7695,
+        "csi_95": [
+          0.7199,
+          0.813
+        ],
+        "precision": 0.9537,
+        "recall": 0.7993,
+        "chips": 12,
+        "flood_px_ref": 1266881,
+        "px": 2174725
+      },
+      "GFM TUW (our label source) vs EMS SPOT map": {
+        "csi": 0.714,
+        "csi_95": [
+          0.6624,
+          0.7579
+        ],
+        "precision": 0.9654,
+        "recall": 0.7327,
+        "chips": 12,
+        "flood_px_ref": 1266881,
+        "px": 2174725
+      },
+      "GFM DLR vs EMS SPOT map": {
+        "csi": 0.3381,
+        "csi_95": [
+          0.2499,
+          0.4155
+        ],
+        "precision": 0.996,
+        "recall": 0.3386,
+        "chips": 12,
+        "flood_px_ref": 1266881,
+        "px": 2174725
+      },
+      "GFM LIST vs EMS SPOT map": {
+        "csi": 0.523,
+        "csi_95": [
+          0.4351,
+          0.6304
+        ],
+        "precision": 0.9829,
+        "recall": 0.5278,
+        "chips": 12,
+        "flood_px_ref": 1266881,
+        "px": 2174725
+      }
+    },
+    "AOI02 Shikarpur": {
+      "model vs EMS SPOT map": {
+        "csi": 0.6338,
+        "csi_95": [
+          0.5808,
+          0.6841
+        ],
+        "precision": 0.9758,
+        "recall": 0.6439,
+        "chips": 12,
+        "flood_px_ref": 1551218,
+        "px": 2283424
+      },
+      "GFM TUW (our label source) vs EMS SPOT map": {
+        "csi": 0.5556,
+        "csi_95": [
+          0.5046,
+          0.6038
+        ],
+        "precision": 0.9829,
+        "recall": 0.561,
+        "chips": 12,
+        "flood_px_ref": 1551218,
+        "px": 2283424
+      },
+      "GFM DLR vs EMS SPOT map": {
+        "csi": 0.3442,
+        "csi_95": [
+          0.2836,
+          0.4003
+        ],
+        "precision": 0.9981,
+        "recall": 0.3444,
+        "chips": 12,
+        "flood_px_ref": 1551218,
+        "px": 2283424
+      },
+      "GFM LIST vs EMS SPOT map": {
+        "csi": 0.4967,
+        "csi_95": [
+          0.4356,
+          0.5534
+        ],
+        "precision": 0.9938,
+        "recall": 0.4982,
+        "chips": 12,
+        "flood_px_ref": 1551218,
+        "px": 2283424
+      }
+    },
+    "AOI03 Jacobabad": {
+      "model vs EMS SPOT map": {
+        "csi": 0.5947,
+        "csi_95": [
+          0.4765,
+          0.6855
+        ],
+        "precision": 0.6892,
+        "recall": 0.8128,
+        "chips": 12,
+        "flood_px_ref": 1145244,
+        "px": 2409524
+      },
+      "GFM TUW (our label source) vs EMS SPOT map": {
+        "csi": 0.5749,
+        "csi_95": [
+          0.4647,
+          0.6605
+        ],
+        "precision": 0.6896,
+        "recall": 0.7756,
+        "chips": 12,
+        "flood_px_ref": 1145244,
+        "px": 2409524
+      },
+      "GFM DLR vs EMS SPOT map": {
+        "csi": 0.4802,
+        "csi_95": [
+          0.3859,
+          0.5593
+        ],
+        "precision": 0.7132,
+        "recall": 0.5951,
+        "chips": 12,
+        "flood_px_ref": 1145244,
+        "px": 2409524
+      },
+      "GFM LIST vs EMS SPOT map": {
+        "csi": 0.5071,
+        "csi_95": [
+          0.406,
+          0.5895
+        ],
+        "precision": 0.7053,
+        "recall": 0.6435,
+        "chips": 12,
+        "flood_px_ref": 1145244,
+        "px": 2409524
+      }
+    }
+  }
+}

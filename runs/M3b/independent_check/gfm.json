@@ -1,0 +1,225 @@
+{
+  "results": {
+    "all 75 test chips": {
+      "model vs DLR": {
+        "csi": 0.7598,
+        "csi_95": [
+          0.7,
+          0.8112
+        ],
+        "precision": 0.7689,
+        "recall": 0.9845,
+        "chips": 75,
+        "flood_px_ref": 4877915,
+        "px": 15390461
+      },
+      "model vs LIST": {
+        "csi": 0.7684,
+        "csi_95": [
+          0.7129,
+          0.8128
+        ],
+        "precision": 0.7767,
+        "recall": 0.9863,
+        "chips": 75,
+        "flood_px_ref": 4918079,
+        "px": 15390461
+      },
+      "model vs DLR+LIST agree": {
+        "csi": 0.8322,
+        "csi_95": [
+          0.7847,
+          0.8691
+        ],
+        "precision": 0.8372,
+        "recall": 0.9929,
+        "chips": 75,
+        "flood_px_ref": 4260797,
+        "px": 14116061
+      },
+      "model vs GFM ensemble": {
+        "csi": 0.8182,
+        "csi_95": [
+          0.7803,
+          0.8496
+        ],
+        "precision": 0.8254,
+        "recall": 0.9895,
+        "chips": 75,
+        "flood_px_ref": 5209419,
+        "px": 15390461
+      },
+      "model vs GFM TUW": {
+        "csi": 0.8566,
+        "csi_95": [
+          0.8309,
+          0.878
+        ],
+        "precision": 0.8753,
+        "recall": 0.9757,
+        "chips": 75,
+        "flood_px_ref": 5603108,
+        "px": 15390461
+      },
+      "TU Wien label vs DLR": {
+        "csi": 0.7459,
+        "csi_95": [
+          0.6824,
+          0.8005
+        ],
+        "precision": 0.7536,
+        "recall": 0.9865,
+        "chips": 75,
+        "flood_px_ref": 4877915,
+        "px": 15390461
+      },
+      "TU Wien label vs LIST": {
+        "csi": 0.754,
+        "csi_95": [
+          0.6966,
+          0.8014
+        ],
+        "precision": 0.761,
+        "recall": 0.988,
+        "chips": 75,
+        "flood_px_ref": 4918079,
+        "px": 15390461
+      },
+      "TU Wien label vs DLR+LIST agree": {
+        "csi": 0.8125,
+        "csi_95": [
+          0.7567,
+          0.8547
+        ],
+        "precision": 0.8181,
+        "recall": 0.9917,
+        "chips": 75,
+        "flood_px_ref": 4260797,
+        "px": 14116061
+      },
+      "DLR vs LIST": {
+        "csi": 0.7698,
+        "csi_95": [
+          0.7076,
+          0.8206
+        ],
+        "precision": 0.8735,
+        "recall": 0.8664,
+        "chips": 75,
+        "flood_px_ref": 4918079,
+        "px": 15390461
+      }
+    },
+    "Dadu district (36)": {
+      "model vs DLR": {
+        "csi": 0.8256,
+        "csi_95": [
+          0.7497,
+          0.8813
+        ],
+        "precision": 0.8329,
+        "recall": 0.9894,
+        "chips": 36,
+        "flood_px_ref": 2877159,
+        "px": 7366770
+      },
+      "model vs LIST": {
+        "csi": 0.8047,
+        "csi_95": [
+          0.7176,
+          0.8711
+        ],
+        "precision": 0.8115,
+        "recall": 0.9896,
+        "chips": 36,
+        "flood_px_ref": 2802992,
+        "px": 7366770
+      },
+      "model vs DLR+LIST agree": {
+        "csi": 0.8848,
+        "csi_95": [
+          0.8339,
+          0.92
+        ],
+        "precision": 0.8891,
+        "recall": 0.9946,
+        "chips": 36,
+        "flood_px_ref": 2530245,
+        "px": 6747109
+      },
+      "model vs GFM ensemble": {
+        "csi": 0.8692,
+        "csi_95": [
+          0.8262,
+          0.902
+        ],
+        "precision": 0.8753,
+        "recall": 0.992,
+        "chips": 36,
+        "flood_px_ref": 3015927,
+        "px": 7366770
+      },
+      "model vs GFM TUW": {
+        "csi": 0.893,
+        "csi_95": [
+          0.8643,
+          0.9158
+        ],
+        "precision": 0.9066,
+        "recall": 0.9835,
+        "chips": 36,
+        "flood_px_ref": 3150409,
+        "px": 7366770
+      },
+      "TU Wien label vs DLR": {
+        "csi": 0.8196,
+        "csi_95": [
+          0.7434,
+          0.8772
+        ],
+        "precision": 0.8251,
+        "recall": 0.9919,
+        "chips": 36,
+        "flood_px_ref": 2877159,
+        "px": 7366770
+      },
+      "TU Wien label vs LIST": {
+        "csi": 0.7987,
+        "csi_95": [
+          0.7096,
+          0.868
+        ],
+        "precision": 0.8039,
+        "recall": 0.9919,
+        "chips": 36,
+        "flood_px_ref": 2802992,
+        "px": 7366770
+      },
+      "TU Wien label vs DLR+LIST agree": {
+        "csi": 0.8766,
+        "csi_95": [
+          0.818,
+          0.916
+        ],
+        "precision": 0.8803,
+        "recall": 0.9952,
+        "chips": 36,
+        "flood_px_ref": 2530245,
+        "px": 6747109
+      },
+      "DLR vs LIST": {
+        "csi": 0.8033,
+        "csi_95": [
+          0.7124,
+          0.8758
+        ],
+        "precision": 0.8794,
+        "recall": 0.9027,
+        "chips": 36,
+        "flood_px_ref": 2802992,
+        "px": 7366770
+      }
+    }
+  },
+  "missing_gfm": []
+}

@@ -1,0 +1,104 @@
+{
+  "by_set": {
+    "test_unseen_2025": {
+      "chips": 240,
+      "verdict_correct": "197/240",
+      "verdict_acc": 0.8208,
+      "csi": 0.8218,
+      "csi_95": [
+        0.8016,
+        0.8385
+      ],
+      "precision": 0.9726,
+      "recall": 0.8413
+    },
+    "test_extra_2024": {
+      "chips": 42,
+      "verdict_correct": "41/42",
+      "verdict_acc": 0.9762,
+      "csi": 0.7467,
+      "csi_95": [
+        0.7135,
+        0.7783
+      ],
+      "precision": 0.8003,
+      "recall": 0.9176
+    },
+    "val": {
+      "chips": 232,
+      "verdict_correct": "200/232",
+      "verdict_acc": 0.8621,
+      "csi": 0.7244,
+      "csi_95": [
+        0.6983,
+        0.7493
+      ],
+      "precision": 0.7998,
+      "recall": 0.8848
+    }
+  },
+  "by_year": {
+    "val \u00b7 2022": {
+      "chips": 71,
+      "verdict_correct": "62/71",
+      "verdict_acc": 0.8732,
+      "csi": 0.7407,
+      "csi_95": [
+        0.6692,
+        0.8001
+      ],
+      "precision": 0.8874,
+      "recall": 0.8175
+    },
+    "val \u00b7 2023": {
+      "chips": 161,
+      "verdict_correct": "138/161",
+      "verdict_acc": 0.8571,
+      "csi": 0.72,
+      "csi_95": [
+        0.6925,
+        0.7454
+      ],
+      "precision": 0.7786,
+      "recall": 0.9054
+    }
+  },
+  "by_province": {
+    "Balochistan": {
+      "chips": 29,
+      "verdict_correct": "29/29",
+      "verdict_acc": 1.0,
+      "csi": 0.7648,
+      "csi_95": [
+        0.7034,
+        0.8102
+      ],
+      "precision": 0.8129,
+      "recall": 0.9282
+    },
+    "Punjab": {
+      "chips": 304,
+      "verdict_correct": "256/304",
+      "verdict_acc": 0.8421,
+      "csi": 0.7917,
+      "csi_95": [
+        0.7713,
+        0.8097
+      ],
+      "precision": 0.9262,
+      "recall": 0.845
+    },
+    "Sindh": {
+      "chips": 181,
+      "verdict_correct": "153/181",
+      "verdict_acc": 0.8453,
+      "csi": 0.7571,
+      "csi_95": [
+        0.7308,
+        0.7812
+      ],
+      "precision": 0.8399,
+      "recall": 0.8848
+    }
+  }
+}
