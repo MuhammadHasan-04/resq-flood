@@ -1,0 +1,9 @@
+{
+  "best_run": "M3d_v2_tuwlabels (Pakistan-wide data, TU Wien-member GFM labels; candidate)",
+  "checkpoints": ["../M3d_v2_tuwlabels/best.pt"],
+  "unet_threshold": 0.4,
+  "vv_threshold_db": -13.0,
+  "norm_stats": "/mnt/c/Users/ha797/Documents/Codex/2026-08-24/th/outputs/FLOOD_TRAINING_DATA/02_splits/norm_stats.json",
+  "channels": "lee",
+  "manifest": "manifest_v2_tuw.csv"
+}
