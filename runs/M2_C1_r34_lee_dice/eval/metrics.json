@@ -1,0 +1,440 @@
+{
+  "threshold": 0.3,
+  "vv_threshold_db": -13.0,
+  "tta": true,
+  "checkpoints": [
+    "/mnt/c/Users/ha797/Documents/Codex/2026-08-24/th/ResQFlood/runs/M2_C1_r34_lee_dice/best.pt"
+  ],
+  "channels": "lee",
+  "target_trained": "water",
+  "splits": {
+    "val": {
+      "n_chips": 71,
+      "unet_water": {
+        "iou": 0.7595,
+        "f1": 0.8633,
+        "precision": 0.8467,
+        "recall": 0.8807,
+        "accuracy": 0.971,
+        "tp": 1334420,
+        "fp": 241681,
+        "fn": 180802,
+        "tn": 12801801
+      },
+      "unet_flood": {
+        "iou": 0.7536,
+        "f1": 0.8595,
+        "precision": 0.8403,
+        "recall": 0.8796,
+        "accuracy": 0.9713,
+        "tp": 1271494,
+        "fp": 241681,
+        "fn": 174021,
+        "tn": 12801801
+      },
+      "fused_confirmed": {
+        "iou": 0.7196,
+        "f1": 0.8369,
+        "precision": 0.8928,
+        "recall": 0.7876,
+        "accuracy": 0.9681,
+        "tp": 1193447,
+        "fp": 143372,
+        "fn": 321775,
+        "tn": 12900110
+      },
+      "chip_detection": {
+        "iou": 0.9057,
+        "f1": 0.9505,
+        "precision": 0.96,
+        "recall": 0.9412,
+        "accuracy": 0.9296,
+        "tp": 48,
+        "fp": 2,
+        "fn": 3,
+        "tn": 18
+      },
+      "baseline_vv_threshold": {
+        "iou": 0.7075,
+        "f1": 0.8287,
+        "precision": 0.849,
+        "recall": 0.8094,
+        "accuracy": 0.9652,
+        "tp": 1226431,
+        "fp": 218131,
+        "fn": 288791,
+        "tn": 12825351
+      },
+      "baseline_otsu": {
+        "iou": 0.3539,
+        "f1": 0.5228,
+        "precision": 0.3624,
+        "recall": 0.9381,
+        "accuracy": 0.8218,
+        "tp": 1421409,
+        "fp": 2501267,
+        "fn": 93813,
+        "tn": 10542215
+      }
+    },
+    "test": {
+      "n_chips": 75,
+      "unet_water": {
+        "iou": 0.9019,
+        "f1": 0.9484,
+        "precision": 0.93,
+        "recall": 0.9676,
+        "accuracy": 0.9564,
+        "tp": 6494201,
+        "fp": 488927,
+        "fn": 217340,
+        "tn": 9009803
+      },
+      "unet_flood": {
+        "iou": 0.9012,
+        "f1": 0.948,
+        "precision": 0.9294,
+        "recall": 0.9674,
+        "accuracy": 0.9563,
+        "tp": 6434595,
+        "fp": 488927,
+        "fn": 216852,
+        "tn": 9009803
+      },
+      "fused_confirmed": {
+        "iou": 0.8733,
+        "f1": 0.9323,
+        "precision": 0.9613,
+        "recall": 0.9051,
+        "accuracy": 0.9456,
+        "tp": 6074285,
+        "fp": 244298,
+        "fn": 637256,
+        "tn": 9254432
+      },
+      "chip_detection": {
+        "iou": 0.9726,
+        "f1": 0.9861,
+        "precision": 1.0,
+        "recall": 0.9726,
+        "accuracy": 0.9733,
+        "tp": 71,
+        "fp": 0,
+        "fn": 2,
+        "tn": 2
+      },
+      "baseline_vv_threshold": {
+        "iou": 0.8697,
+        "f1": 0.9303,
+        "precision": 0.9551,
+        "recall": 0.9068,
+        "accuracy": 0.9438,
+        "tp": 6086078,
+        "fp": 286217,
+        "fn": 625463,
+        "tn": 9212513
+      },
+      "baseline_otsu": {
+        "iou": 0.7944,
+        "f1": 0.8854,
+        "precision": 0.8802,
+        "recall": 0.8908,
+        "accuracy": 0.9046,
+        "tp": 5978356,
+        "fp": 813651,
+        "fn": 733185,
+        "tn": 8685079
+      }
+    },
+    "test_dadu_district": {
+      "n_chips": 36,
+      "unet_water": {
+        "iou": 0.9286,
+        "f1": 0.963,
+        "precision": 0.9448,
+        "recall": 0.9818,
+        "accuracy": 0.9645,
+        "tp": 3599822,
+        "fp": 210285,
+        "fn": 66615,
+        "tn": 3915186
+      },
+      "unet_flood": {
+        "iou": 0.9279,
+        "f1": 0.9626,
+        "precision": 0.9442,
+        "recall": 0.9817,
+        "accuracy": 0.9643,
+        "tp": 3561003,
+        "fp": 210285,
+        "fn": 66415,
+        "tn": 3915186
+      },
+      "fused_confirmed": {
+        "iou": 0.9102,
+        "f1": 0.953,
+        "precision": 0.9698,
+        "recall": 0.9368,
+        "accuracy": 0.9565,
+        "tp": 3434632,
+        "fp": 107029,
+        "fn": 231805,
+        "tn": 4018442
+      },
+      "chip_detection": {
+        "iou": 0.9706,
+        "f1": 0.9851,
+        "precision": 1.0,
+        "recall": 0.9706,
+        "accuracy": 0.9722,
+        "tp": 33,
+        "fp": 0,
+        "fn": 1,
+        "tn": 2
+      },
+      "baseline_vv_threshold": {
+        "iou": 0.9061,
+        "f1": 0.9507,
+        "precision": 0.963,
+        "recall": 0.9387,
+        "accuracy": 0.9542,
+        "tp": 3441849,
+        "fp": 132269,
+        "fn": 224588,
+        "tn": 3993202
+      },
+      "baseline_otsu": {
+        "iou": 0.8023,
+        "f1": 0.8903,
+        "precision": 0.8803,
+        "recall": 0.9006,
+        "accuracy": 0.8956,
+        "tp": 3302099,
+        "fp": 449184,
+        "fn": 364338,
+        "tn": 3676287
+      }
+    },
+    "test_external_s1f_hand": {
+      "n_chips": 28,
+      "unet_water": {
+        "iou": 0.3007,
+        "f1": 0.4623,
+        "precision": 0.4371,
+        "recall": 0.4906,
+        "accuracy": 0.9145,
+        "tp": 49421,
+        "fp": 63636,
+        "fn": 51307,
+        "tn": 1179966
+      },
+      "unet_flood": {
+        "iou": 0.2263,
+        "f1": 0.369,
+        "precision": 0.3485,
+        "recall": 0.3922,
+        "accuracy": 0.9168,
+        "tp": 32071,
+        "fp": 59967,
+        "fn": 49707,
+        "tn": 1176701
+      },
+      "fused_confirmed": {
+        "iou": 0.2978,
+        "f1": 0.459,
+        "precision": 0.4394,
+        "recall": 0.4803,
+        "accuracy": 0.9152,
+        "tp": 48384,
+        "fp": 61721,
+        "fn": 52344,
+        "tn": 1181881
+      },
+      "chip_detection": {
+        "iou": 0.5238,
+        "f1": 0.6875,
+        "precision": 0.6111,
+        "recall": 0.7857,
+        "accuracy": 0.6429,
+        "tp": 11,
+        "fp": 7,
+        "fn": 3,
+        "tn": 7
+      },
+      "baseline_vv_threshold": {
+        "iou": 0.2078,
+        "f1": 0.3441,
+        "precision": 0.2549,
+        "recall": 0.5291,
+        "accuracy": 0.8489,
+        "tp": 53291,
+        "fp": 155740,
+        "fn": 47437,
+        "tn": 1087862
+      },
+      "baseline_otsu": {
+        "iou": 0.1145,
+        "f1": 0.2055,
+        "precision": 0.1236,
+        "recall": 0.6102,
+        "accuracy": 0.6465,
+        "tp": 61463,
+        "fp": 435927,
+        "fn": 39265,
+        "tn": 807675
+      }
+    },
+    "val_dry": {
+      "n_chips": 52,
+      "unet_water": {
+        "iou": 0.5423,
+        "f1": 0.7033,
+        "precision": 0.7452,
+        "recall": 0.6658,
+        "accuracy": 0.9975,
+        "tp": 35808,
+        "fp": 12245,
+        "fn": 17974,
+        "tn": 11907162
+      },
+      "unet_flood": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.999,
+        "tp": 0,
+        "fp": 12245,
+        "fn": 0,
+        "tn": 11907162
+      },
+      "fused_confirmed": {
+        "iou": 0.5342,
+        "f1": 0.6964,
+        "precision": 0.7488,
+        "recall": 0.6509,
+        "accuracy": 0.9975,
+        "tp": 35007,
+        "fp": 11745,
+        "fn": 18775,
+        "tn": 11907662
+      },
+      "chip_detection": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.9808,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 51
+      },
+      "baseline_vv_threshold": {
+        "iou": 0.0389,
+        "f1": 0.0749,
+        "precision": 0.0393,
+        "recall": 0.8107,
+        "accuracy": 0.9101,
+        "tp": 43599,
+        "fp": 1066390,
+        "fn": 10183,
+        "tn": 10853017
+      },
+      "baseline_otsu": {
+        "iou": 0.0077,
+        "f1": 0.0152,
+        "precision": 0.0077,
+        "recall": 0.9235,
+        "accuracy": 0.4627,
+        "tp": 49670,
+        "fp": 6429316,
+        "fn": 4112,
+        "tn": 5490091
+      }
+    },
+    "test_dry": {
+      "n_chips": 50,
+      "unet_water": {
+        "iou": 0.5093,
+        "f1": 0.6749,
+        "precision": 0.6086,
+        "recall": 0.7574,
+        "accuracy": 0.9965,
+        "tp": 33149,
+        "fp": 21317,
+        "fn": 10618,
+        "tn": 8932636
+      },
+      "unet_flood": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.9976,
+        "tp": 0,
+        "fp": 21317,
+        "fn": 0,
+        "tn": 8932636
+      },
+      "fused_confirmed": {
+        "iou": 0.4942,
+        "f1": 0.6615,
+        "precision": 0.6025,
+        "recall": 0.7333,
+        "accuracy": 0.9963,
+        "tp": 32095,
+        "fp": 21176,
+        "fn": 11672,
+        "tn": 8932777
+      },
+      "chip_detection": {
+        "iou": 0.0,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "accuracy": 0.96,
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 48
+      },
+      "baseline_vv_threshold": {
+        "iou": 0.0402,
+        "f1": 0.0774,
+        "precision": 0.0406,
+        "recall": 0.8289,
+        "accuracy": 0.9038,
+        "tp": 36279,
+        "fp": 857859,
+        "fn": 7488,
+        "tn": 8096094
+      },
+      "baseline_otsu": {
+        "iou": 0.0093,
+        "f1": 0.0185,
+        "precision": 0.0093,
+        "recall": 0.8727,
+        "accuracy": 0.5488,
+        "tp": 38196,
+        "fp": 4054569,
+        "fn": 5571,
+        "tn": 4899384
+      }
+    },
+    "val_all": {
+      "n_chips": 123,
+      "unet_water": {
+        "iou": 0.7517,
+        "f1": 0.8582,
+        "precision": 0.8437,
+        "recall": 0.8733,
+        "accuracy": 0.9829,
+        "tp": 1370228,
+        "fp": 253926,
+        "fn": 198776,
+        "tn": 24708963
+      }
+    }
+  }
+}
