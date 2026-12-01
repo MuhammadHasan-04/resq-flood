@@ -1,0 +1,71 @@
+{
+  "computed_on": "TU Wien train split, clipped dB, 20k px per chip, seed 42",
+  "clip_db": {
+    "VV": [
+      -23.0,
+      0.0
+    ],
+    "VH": [
+      -28.0,
+      -5.0
+    ]
+  },
+  "channels": {
+    "VV_dB": {
+      "mean": -10.3856,
+      "std": 4.2367,
+      "p1": -21.7,
+      "p99": -3.08
+    },
+    "VH_dB": {
+      "mean": -17.2313,
+      "std": 3.7472,
+      "p1": -25.89,
+      "p99": -10.11
+    },
+    "VV_lee7_dB": {
+      "mean": -9.9328,
+      "std": 3.6252,
+      "p1": -20.46,
+      "p99": -4.35
+    },
+    "VH_lee7_dB": {
+      "mean": -16.8325,
+      "std": 3.1823,
+      "p1": -24.59,
+      "p99": -11.36
+    },
+    "VV_minus_VH_dB": {
+      "mean": 6.8457,
+      "std": 2.8486,
+      "p1": 0.56,
+      "p99": 13.98
+    },
+    "VV_minus_VH_lee7_dB": {
+      "mean": 6.9008,
+      "std": 1.9501,
+      "p1": 2.39,
+      "p99": 12.05
+    }
+  },
+  "class_balance": {
+    "water": {
+      "positive_px": 13445496,
+      "labelled_px": 78820783,
+      "positive_frac": 0.1706,
+      "suggested_pos_weight": 4.86
+    },
+    "flood": {
+      "positive_px": 12944858,
+      "labelled_px": 78320145,
+      "positive_frac": 0.1653,
+      "suggested_pos_weight": 5.05
+    }
+  },
+  "recommended_input": [
+    "VV_lee7_dB",
+    "VH_lee7_dB",
+    "VV_minus_VH_lee7_dB"
+  ],
+  "ignore_index": 255
+}
