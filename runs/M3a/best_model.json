@@ -1,0 +1,9 @@
+{
+  "best_run": "M3a_v2_baseline (M2 recipe, Pakistan-wide 2022 extra + GFM 2024 training data; candidate, not yet accepted)",
+  "checkpoints": ["../M3a_v2_baseline/best.pt"],
+  "unet_threshold": 0.4,
+  "vv_threshold_db": -13.0,
+  "norm_stats": "/mnt/c/Users/ha797/Documents/Codex/2026-08-24/th/outputs/FLOOD_TRAINING_DATA/02_splits/norm_stats.json",
+  "channels": "lee",
+  "manifest": "manifest_v2.csv"
+}

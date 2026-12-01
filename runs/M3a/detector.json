@@ -1,0 +1,46 @@
+{
+  "params": {
+    "t_high": 0.8,
+    "t_low": 0.5,
+    "seasonal_occ": 50,
+    "seasonal_as_class": true,
+    "verdict_buffer_px": 0,
+    "verdict_exclude_seasonal": true,
+    "verdict_seasonal_occ": 10,
+    "min_blob_px": 10,
+    "min_frac": 0.02,
+    "min_km2": 2.0,
+    "perm_occ": 80
+  },
+  "vv_threshold_db": -14.0,
+  "chosen_on": "validation split only",
+  "val_flood_iou": 0.7944,
+  "val_chip": {
+    "balanced_accuracy": 0.9292,
+    "chip_accuracy": 0.9286,
+    "river_only_correct": "23/24"
+  },
+  "checkpoints_vv_only": [
+    "../M2_VV_single_pol/best.pt"
+  ],
+  "params_vv_only": {
+    "t_high": 1.01,
+    "t_low": 0.5,
+    "seasonal_occ": 50,
+    "seasonal_as_class": true,
+    "verdict_buffer_px": 0,
+    "verdict_exclude_seasonal": true,
+    "verdict_seasonal_occ": 10,
+    "min_blob_px": 0,
+    "min_frac": 0.02,
+    "min_km2": 2.0,
+    "perm_occ": 80
+  },
+  "vv_threshold_db_vv_only": -14.0,
+  "val_flood_iou_vv_only": 0.7672,
+  "val_chip_vv_only": {
+    "balanced_accuracy": 0.9277,
+    "chip_accuracy": 0.9252,
+    "river_only_correct": "22/24"
+  }
+}
