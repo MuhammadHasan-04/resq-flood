@@ -1,0 +1,543 @@
+section,set,case,truth,got,correct,flood_km2
+1 scenarios,"S1 flood season, held-out regions",TW0016,flood,FLOOD DETECTED,True,29.87
+1 scenarios,"S1 flood season, held-out regions",TW0017,flood,FLOOD DETECTED,True,29.65
+1 scenarios,"S1 flood season, held-out regions",TW0020,flood,FLOOD DETECTED,True,13.91
+1 scenarios,"S1 flood season, held-out regions",TW0021,flood,FLOOD DETECTED,True,47.41
+1 scenarios,"S1 flood season, held-out regions",TW0022,flood,FLOOD DETECTED,True,77.37
+1 scenarios,"S1 flood season, held-out regions",TW0027,flood,FLOOD DETECTED,True,11.56
+1 scenarios,"S1 flood season, held-out regions",TW0028,flood,FLOOD DETECTED,True,4.44
+1 scenarios,"S1 flood season, held-out regions",TW0030,flood,FLOOD DETECTED,True,8.38
+1 scenarios,"S1 flood season, held-out regions",TW0063,flood,FLOOD DETECTED,True,18.94
+1 scenarios,"S1 flood season, held-out regions",TW0068,flood,FLOOD DETECTED,True,83.56
+1 scenarios,"S1 flood season, held-out regions",TW0069,flood,FLOOD DETECTED,True,82.3
+1 scenarios,"S1 flood season, held-out regions",TW0080,flood,FLOOD DETECTED,True,28.55
+1 scenarios,"S1 flood season, held-out regions",TW0081,flood,FLOOD DETECTED,True,23.37
+1 scenarios,"S1 flood season, held-out regions",TW0102,flood,FLOOD DETECTED,True,7.75
+1 scenarios,"S1 flood season, held-out regions",TW0107,flood,FLOOD DETECTED,True,62.04
+1 scenarios,"S1 flood season, held-out regions",TW0108,flood,FLOOD DETECTED,True,48.52
+1 scenarios,"S1 flood season, held-out regions",TW0129,flood,FLOOD DETECTED,True,39.28
+1 scenarios,"S1 flood season, held-out regions",TW0133,flood,FLOOD DETECTED,True,9.47
+1 scenarios,"S1 flood season, held-out regions",TW0136,flood,FLOOD DETECTED,True,15.65
+1 scenarios,"S1 flood season, held-out regions",TW0138,flood,FLOOD DETECTED,True,65.21
+1 scenarios,"S1 flood season, held-out regions",TW0140,flood,FLOOD DETECTED,True,40.21
+1 scenarios,"S1 flood season, held-out regions",TW0141,flood,FLOOD DETECTED,True,53.49
+1 scenarios,"S1 flood season, held-out regions",TW0146,flood,FLOOD DETECTED,True,36.5
+1 scenarios,"S1 flood season, held-out regions",TW0147,flood,FLOOD DETECTED,True,49.38
+1 scenarios,"S1 flood season, held-out regions",TW0154,flood,FLOOD DETECTED,True,60.58
+1 scenarios,"S1 flood season, held-out regions",TW0194,flood,FLOOD DETECTED,True,34.74
+1 scenarios,"S1 flood season, held-out regions",TW0195,flood,FLOOD DETECTED,True,58.51
+1 scenarios,"S1 flood season, held-out regions",TW0196,flood,FLOOD DETECTED,True,48.88
+1 scenarios,"S1 flood season, held-out regions",TW0209,flood,FLOOD DETECTED,True,52.57
+1 scenarios,"S1 flood season, held-out regions",TW0216,flood,FLOOD DETECTED,True,51.35
+1 scenarios,"S1 flood season, held-out regions",TW0234,flood,FLOOD DETECTED,True,6.67
+1 scenarios,"S1 flood season, held-out regions",TW0235,flood,FLOOD DETECTED,True,6.36
+1 scenarios,"S1 flood season, held-out regions",TW0237,flood,FLOOD DETECTED,True,30.92
+1 scenarios,"S1 flood season, held-out regions",TW0281,flood,FLOOD DETECTED,True,4.25
+1 scenarios,"S1 flood season, held-out regions",TW0284,flood,FLOOD DETECTED,True,88.38
+1 scenarios,"S1 flood season, held-out regions",TW0288,flood,FLOOD DETECTED,True,89.96
+1 scenarios,"S1 flood season, held-out regions",TW0293,flood,FLOOD DETECTED,True,32.02
+1 scenarios,"S1 flood season, held-out regions",TW0294,flood,FLOOD DETECTED,True,48.39
+1 scenarios,"S1 flood season, held-out regions",TW0295,flood,FLOOD DETECTED,True,83.62
+1 scenarios,"S1 flood season, held-out regions",TW0328,flood,FLOOD DETECTED,True,13.18
+1 scenarios,"S1 flood season, held-out regions",TW0331,no flood,NO FLOOD DETECTED,True,0.19
+1 scenarios,"S1 flood season, held-out regions",TW0332,flood,NO FLOOD DETECTED,False,0.81
+1 scenarios,"S1 flood season, held-out regions",TW0336,flood,FLOOD DETECTED,True,69.7
+1 scenarios,"S1 flood season, held-out regions",TW0337,flood,FLOOD DETECTED,True,52.99
+1 scenarios,"S1 flood season, held-out regions",TW0339,flood,FLOOD DETECTED,True,39.87
+1 scenarios,"S1 flood season, held-out regions",TW0341,flood,FLOOD DETECTED,True,58.77
+1 scenarios,"S1 flood season, held-out regions",TW0345,flood,FLOOD DETECTED,True,7.52
+1 scenarios,"S1 flood season, held-out regions",TW0346,flood,FLOOD DETECTED,True,9.64
+1 scenarios,"S1 flood season, held-out regions",TW0348,flood,FLOOD DETECTED,True,47.53
+1 scenarios,"S1 flood season, held-out regions",TW0355,flood,FLOOD DETECTED,True,61.22
+1 scenarios,"S1 flood season, held-out regions",TW0385,flood,FLOOD DETECTED,True,18.69
+1 scenarios,"S1 flood season, held-out regions",TW0391,flood,FLOOD DETECTED,True,60.76
+1 scenarios,"S1 flood season, held-out regions",TW0392,flood,FLOOD DETECTED,True,51.28
+1 scenarios,"S1 flood season, held-out regions",TW0397,flood,FLOOD DETECTED,True,17.32
+1 scenarios,"S1 flood season, held-out regions",TW0398,flood,FLOOD DETECTED,True,6.38
+1 scenarios,"S1 flood season, held-out regions",TW0403,flood,FLOOD DETECTED,True,33.48
+1 scenarios,"S1 flood season, held-out regions",TW0406,flood,FLOOD DETECTED,True,85.42
+1 scenarios,"S1 flood season, held-out regions",TW0431,flood,FLOOD DETECTED,True,8.29
+1 scenarios,"S1 flood season, held-out regions",TW0432,flood,FLOOD DETECTED,True,37.63
+1 scenarios,"S1 flood season, held-out regions",TW0479,flood,FLOOD DETECTED,True,35.63
+1 scenarios,"S1 flood season, held-out regions",TW0481,flood,FLOOD DETECTED,True,64.26
+1 scenarios,"S1 flood season, held-out regions",TW0482,flood,FLOOD DETECTED,True,63.46
+1 scenarios,"S1 flood season, held-out regions",TW0487,flood,FLOOD DETECTED,True,89.31
+1 scenarios,"S1 flood season, held-out regions",TW0488,flood,FLOOD DETECTED,True,91.07
+1 scenarios,"S1 flood season, held-out regions",TW0492,flood,FLOOD DETECTED,True,28.4
+1 scenarios,"S1 flood season, held-out regions",TW0493,flood,FLOOD DETECTED,True,29.72
+1 scenarios,"S1 flood season, held-out regions",TW0494,flood,FLOOD DETECTED,True,44.62
+1 scenarios,"S1 flood season, held-out regions",TW0510,no flood,NO FLOOD DETECTED,True,0.14
+1 scenarios,"S1 flood season, held-out regions",TW0513,flood,FLOOD DETECTED,True,13.24
+1 scenarios,"S1 flood season, held-out regions",TW0515,flood,FLOOD DETECTED,True,46.68
+1 scenarios,"S1 flood season, held-out regions",TW0516,flood,FLOOD DETECTED,True,46.25
+1 scenarios,"S1 flood season, held-out regions",TW0519,flood,FLOOD DETECTED,True,23.65
+1 scenarios,"S1 flood season, held-out regions",TW0520,flood,FLOOD DETECTED,True,24.42
+1 scenarios,"S1 flood season, held-out regions",TW0521,flood,FLOOD DETECTED,True,50.77
+1 scenarios,"S1 flood season, held-out regions",TW0522,flood,FLOOD DETECTED,True,80.58
+1 scenarios,S2 Dadu district,TW0016,flood,FLOOD DETECTED,True,29.87
+1 scenarios,S2 Dadu district,TW0017,flood,FLOOD DETECTED,True,29.65
+1 scenarios,S2 Dadu district,TW0020,flood,FLOOD DETECTED,True,13.91
+1 scenarios,S2 Dadu district,TW0063,flood,FLOOD DETECTED,True,18.94
+1 scenarios,S2 Dadu district,TW0068,flood,FLOOD DETECTED,True,83.56
+1 scenarios,S2 Dadu district,TW0069,flood,FLOOD DETECTED,True,82.3
+1 scenarios,S2 Dadu district,TW0102,flood,FLOOD DETECTED,True,7.75
+1 scenarios,S2 Dadu district,TW0107,flood,FLOOD DETECTED,True,62.04
+1 scenarios,S2 Dadu district,TW0133,flood,FLOOD DETECTED,True,9.47
+1 scenarios,S2 Dadu district,TW0136,flood,FLOOD DETECTED,True,15.65
+1 scenarios,S2 Dadu district,TW0138,flood,FLOOD DETECTED,True,65.21
+1 scenarios,S2 Dadu district,TW0140,flood,FLOOD DETECTED,True,40.21
+1 scenarios,S2 Dadu district,TW0154,flood,FLOOD DETECTED,True,60.58
+1 scenarios,S2 Dadu district,TW0194,flood,FLOOD DETECTED,True,34.74
+1 scenarios,S2 Dadu district,TW0195,flood,FLOOD DETECTED,True,58.51
+1 scenarios,S2 Dadu district,TW0196,flood,FLOOD DETECTED,True,48.88
+1 scenarios,S2 Dadu district,TW0281,flood,FLOOD DETECTED,True,4.25
+1 scenarios,S2 Dadu district,TW0284,flood,FLOOD DETECTED,True,88.38
+1 scenarios,S2 Dadu district,TW0288,flood,FLOOD DETECTED,True,89.96
+1 scenarios,S2 Dadu district,TW0331,no flood,NO FLOOD DETECTED,True,0.19
+1 scenarios,S2 Dadu district,TW0332,flood,NO FLOOD DETECTED,False,0.81
+1 scenarios,S2 Dadu district,TW0336,flood,FLOOD DETECTED,True,69.7
+1 scenarios,S2 Dadu district,TW0337,flood,FLOOD DETECTED,True,52.99
+1 scenarios,S2 Dadu district,TW0355,flood,FLOOD DETECTED,True,61.22
+1 scenarios,S2 Dadu district,TW0385,flood,FLOOD DETECTED,True,18.69
+1 scenarios,S2 Dadu district,TW0391,flood,FLOOD DETECTED,True,60.76
+1 scenarios,S2 Dadu district,TW0392,flood,FLOOD DETECTED,True,51.28
+1 scenarios,S2 Dadu district,TW0479,flood,FLOOD DETECTED,True,35.63
+1 scenarios,S2 Dadu district,TW0481,flood,FLOOD DETECTED,True,64.26
+1 scenarios,S2 Dadu district,TW0482,flood,FLOOD DETECTED,True,63.46
+1 scenarios,S2 Dadu district,TW0487,flood,FLOOD DETECTED,True,89.31
+1 scenarios,S2 Dadu district,TW0488,flood,FLOOD DETECTED,True,91.07
+1 scenarios,S2 Dadu district,TW0510,no flood,NO FLOOD DETECTED,True,0.14
+1 scenarios,S2 Dadu district,TW0513,flood,FLOOD DETECTED,True,13.24
+1 scenarios,S2 Dadu district,TW0515,flood,FLOOD DETECTED,True,46.68
+1 scenarios,S2 Dadu district,TW0516,flood,FLOOD DETECTED,True,46.25
+1 scenarios,S3 flood next to a river/lake,TW0016,flood,FLOOD DETECTED,True,29.87
+1 scenarios,S3 flood next to a river/lake,TW0138,flood,FLOOD DETECTED,True,65.21
+1 scenarios,S3 flood next to a river/lake,TW0141,flood,FLOOD DETECTED,True,53.49
+1 scenarios,S3 flood next to a river/lake,TW0154,flood,FLOOD DETECTED,True,60.58
+1 scenarios,S3 flood next to a river/lake,TW0209,flood,FLOOD DETECTED,True,52.57
+1 scenarios,S3 flood next to a river/lake,TW0216,flood,FLOOD DETECTED,True,51.35
+1 scenarios,S3 flood next to a river/lake,TW0284,flood,FLOOD DETECTED,True,88.38
+1 scenarios,S3 flood next to a river/lake,TW0294,flood,FLOOD DETECTED,True,48.39
+1 scenarios,S3 flood next to a river/lake,TW0355,flood,FLOOD DETECTED,True,61.22
+1 scenarios,S3 flood next to a river/lake,TW0479,flood,FLOOD DETECTED,True,35.63
+1 scenarios,S3 flood next to a river/lake,TW0516,flood,FLOOD DETECTED,True,46.25
+1 scenarios,S3 flood next to a river/lake,TW0520,flood,FLOOD DETECTED,True,24.42
+1 scenarios,S4 small floods (1-10 %),TW0027,flood,FLOOD DETECTED,True,11.56
+1 scenarios,S4 small floods (1-10 %),TW0028,flood,FLOOD DETECTED,True,4.44
+1 scenarios,S4 small floods (1-10 %),TW0102,flood,FLOOD DETECTED,True,7.75
+1 scenarios,S4 small floods (1-10 %),TW0133,flood,FLOOD DETECTED,True,9.47
+1 scenarios,S4 small floods (1-10 %),TW0234,flood,FLOOD DETECTED,True,6.67
+1 scenarios,S4 small floods (1-10 %),TW0235,flood,FLOOD DETECTED,True,6.36
+1 scenarios,S4 small floods (1-10 %),TW0281,flood,FLOOD DETECTED,True,4.25
+1 scenarios,S4 small floods (1-10 %),TW0332,flood,NO FLOOD DETECTED,False,0.81
+1 scenarios,S4 small floods (1-10 %),TW0345,flood,FLOOD DETECTED,True,7.52
+1 scenarios,S4 small floods (1-10 %),TW0397,flood,FLOOD DETECTED,True,17.32
+1 scenarios,S4 small floods (1-10 %),TW0398,flood,FLOOD DETECTED,True,6.38
+1 scenarios,"S5 dry season, no flood",DRY_TW0016_20220420,no flood,NO FLOOD DETECTED,True,1.48
+1 scenarios,"S5 dry season, no flood",DRY_TW0017_20220216,no flood,NO FLOOD DETECTED,True,0.69
+1 scenarios,"S5 dry season, no flood",DRY_TW0020_20220502,no flood,NO FLOOD DETECTED,True,0.58
+1 scenarios,"S5 dry season, no flood",DRY_TW0021_20220303,no flood,NO FLOOD DETECTED,True,0.08
+1 scenarios,"S5 dry season, no flood",DRY_TW0022_20220518,no flood,NO FLOOD DETECTED,True,0.1
+1 scenarios,"S5 dry season, no flood",DRY_TW0027_20220420,no flood,NO FLOOD DETECTED,True,2.58
+1 scenarios,"S5 dry season, no flood",DRY_TW0028_20220118,no flood,NO FLOOD DETECTED,True,0.45
+1 scenarios,"S5 dry season, no flood",DRY_TW0030_20220319,no flood,NO FLOOD DETECTED,True,0.49
+1 scenarios,"S5 dry season, no flood",DRY_TW0063_20220130,no flood,NO FLOOD DETECTED,True,0.07
+1 scenarios,"S5 dry season, no flood",DRY_TW0068_20220526,no flood,NO FLOOD DETECTED,True,0.02
+1 scenarios,"S5 dry season, no flood",DRY_TW0069_20220523,no flood,NO FLOOD DETECTED,True,0.46
+1 scenarios,"S5 dry season, no flood",DRY_TW0080_20220408,no flood,NO FLOOD DETECTED,True,0.12
+1 scenarios,"S5 dry season, no flood",DRY_TW0081_20220521,no flood,NO FLOOD DETECTED,True,0.45
+1 scenarios,"S5 dry season, no flood",DRY_TW0102_20220429,no flood,NO FLOOD DETECTED,True,0.08
+1 scenarios,"S5 dry season, no flood",DRY_TW0108_20220324,no flood,NO FLOOD DETECTED,True,0.06
+1 scenarios,"S5 dry season, no flood",DRY_TW0129_20220219,no flood,NO FLOOD DETECTED,True,0.15
+1 scenarios,"S5 dry season, no flood",DRY_TW0136_20220405,no flood,NO FLOOD DETECTED,True,0.04
+1 scenarios,"S5 dry season, no flood",DRY_TW0138_20220408,no flood,NO FLOOD DETECTED,True,3.77
+1 scenarios,"S5 dry season, no flood",DRY_TW0140_20220526,no flood,NO FLOOD DETECTED,True,0.15
+1 scenarios,"S5 dry season, no flood",DRY_TW0141_20220523,no flood,NO FLOOD DETECTED,True,0.87
+1 scenarios,"S5 dry season, no flood",DRY_TW0146_20220303,no flood,NO FLOOD DETECTED,True,0.13
+1 scenarios,"S5 dry season, no flood",DRY_TW0147_20220415,no flood,FLOOD DETECTED,False,15.65
+1 scenarios,"S5 dry season, no flood",DRY_TW0154_20220526,no flood,NO FLOOD DETECTED,True,0.35
+1 scenarios,"S5 dry season, no flood",DRY_TW0194_20220204,no flood,NO FLOOD DETECTED,True,1.01
+1 scenarios,"S5 dry season, no flood",DRY_TW0195_20220130,no flood,NO FLOOD DETECTED,True,2.06
+1 scenarios,"S5 dry season, no flood",DRY_TW0216_20220207,no flood,NO FLOOD DETECTED,True,2.97
+1 scenarios,"S5 dry season, no flood",DRY_TW0234_20220403,no flood,NO FLOOD DETECTED,True,0.01
+1 scenarios,"S5 dry season, no flood",DRY_TW0235_20220518,no flood,NO FLOOD DETECTED,True,0.04
+1 scenarios,"S5 dry season, no flood",DRY_TW0281_20220327,no flood,NO FLOOD DETECTED,True,0.0
+1 scenarios,"S5 dry season, no flood",DRY_TW0284_20220126,no flood,NO FLOOD DETECTED,True,0.51
+1 scenarios,"S5 dry season, no flood",DRY_TW0288_20220511,no flood,FLOOD DETECTED,False,4.45
+1 scenarios,"S5 dry season, no flood",DRY_TW0293_20220123,no flood,NO FLOOD DETECTED,True,0.2
+1 scenarios,"S5 dry season, no flood",DRY_TW0294_20220303,no flood,NO FLOOD DETECTED,True,0.99
+1 scenarios,"S5 dry season, no flood",DRY_TW0295_20220511,no flood,NO FLOOD DETECTED,True,0.01
+1 scenarios,"S5 dry season, no flood",DRY_TW0328_20220427,no flood,NO FLOOD DETECTED,True,0.63
+1 scenarios,"S5 dry season, no flood",DRY_TW0331_20220420,no flood,NO FLOOD DETECTED,True,0.01
+1 scenarios,"S5 dry season, no flood",DRY_TW0332_20220216,no flood,NO FLOOD DETECTED,True,0.81
+1 scenarios,"S5 dry season, no flood",DRY_TW0336_20220303,no flood,NO FLOOD DETECTED,True,0.77
+1 scenarios,"S5 dry season, no flood",DRY_TW0337_20220511,no flood,NO FLOOD DETECTED,True,0.08
+1 scenarios,"S5 dry season, no flood",DRY_TW0339_20220312,no flood,NO FLOOD DETECTED,True,0.14
+1 scenarios,"S5 dry season, no flood",DRY_TW0341_20220420,no flood,NO FLOOD DETECTED,True,0.37
+1 scenarios,"S5 dry season, no flood",DRY_TW0403_20220219,no flood,NO FLOOD DETECTED,True,0.06
+1 scenarios,"S5 dry season, no flood",DRY_TW0431_20220130,no flood,NO FLOOD DETECTED,True,0.01
+1 scenarios,"S5 dry season, no flood",DRY_TW0488_20220523,no flood,NO FLOOD DETECTED,True,0.18
+1 scenarios,"S5 dry season, no flood",DRY_TW0493_20220506,no flood,NO FLOOD DETECTED,True,0.01
+1 scenarios,"S5 dry season, no flood",DRY_TW0494_20220502,no flood,NO FLOOD DETECTED,True,0.03
+1 scenarios,"S5 dry season, no flood",DRY_TW0513_20220123,no flood,NO FLOOD DETECTED,True,0.27
+1 scenarios,"S5 dry season, no flood",DRY_TW0516_20220408,no flood,NO FLOOD DETECTED,True,1.47
+1 scenarios,"S5 dry season, no flood",DRY_TW0521_20220303,no flood,NO FLOOD DETECTED,True,0.29
+1 scenarios,"S5 dry season, no flood",DRY_TW0522_20220223,no flood,NO FLOOD DETECTED,True,0.0
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0138_20220420,no flood,NO FLOOD DETECTED,True,4.35
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0216_20220420,no flood,NO FLOOD DETECTED,True,4.23
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0479_20220420,no flood,NO FLOOD DETECTED,True,1.48
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0355_20220420,no flood,NO FLOOD DETECTED,True,0.44
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0516_20220420,no flood,NO FLOOD DETECTED,True,1.36
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0209_20220420,no flood,NO FLOOD DETECTED,True,1.37
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0284_20220420,no flood,NO FLOOD DETECTED,True,0.41
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0294_20220420,no flood,NO FLOOD DETECTED,True,0.81
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0359_20220420,no flood,NO FLOOD DETECTED,True,0.32
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0536_20220420,no flood,FLOOD DETECTED,False,6.42
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0089_20220417,no flood,NO FLOOD DETECTED,True,2.54
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0215_20220420,no flood,NO FLOOD DETECTED,True,4.65
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0078_20220420,no flood,NO FLOOD DETECTED,True,4.08
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0168_20220420,no flood,NO FLOOD DETECTED,True,0.55
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0051_20220424,no flood,NO FLOOD DETECTED,True,0.59
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0153_20220420,no flood,NO FLOOD DETECTED,True,3.76
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0161_20220420,no flood,NO FLOOD DETECTED,True,0.83
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0034_20220420,no flood,NO FLOOD DETECTED,True,2.42
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0370_20220424,no flood,NO FLOOD DETECTED,True,0.48
+1 scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0335_20220420,no flood,NO FLOOD DETECTED,True,3.81
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_1027214,flood,NO FLOOD DETECTED,False,3.56
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_1036366,flood,NO FLOOD DETECTED,False,1.09
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_132143,no flood,NO FLOOD DETECTED,True,0.02
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_167553,no flood,NO FLOOD DETECTED,True,0.0
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_210595,no flood,NO FLOOD DETECTED,True,0.0
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_211386,flood,NO FLOOD DETECTED,False,0.08
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_246510,flood,FLOOD DETECTED,True,1.17
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_246718,flood,NO FLOOD DETECTED,False,0.69
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_336228,no flood,NO FLOOD DETECTED,True,0.67
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_35915,flood,NO FLOOD DETECTED,False,3.48
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_366265,no flood,NO FLOOD DETECTED,True,0.13
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_401863,no flood,NO FLOOD DETECTED,True,0.08
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_43105,no flood,NO FLOOD DETECTED,True,0.21
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_474121,no flood,NO FLOOD DETECTED,True,0.35
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_528249,no flood,NO FLOOD DETECTED,True,0.06
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_548910,flood,NO FLOOD DETECTED,False,0.0
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_65724,no flood,NO FLOOD DETECTED,True,0.31
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_664885,no flood,NO FLOOD DETECTED,True,0.33
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_667363,no flood,FLOOD DETECTED,False,1.27
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_694942,flood,FLOOD DETECTED,True,2.32
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_70625,flood,FLOOD DETECTED,True,2.15
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_712873,flood,NO FLOOD DETECTED,False,0.09
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_740461,no flood,FLOOD DETECTED,False,3.74
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_760290,no flood,NO FLOOD DETECTED,True,0.02
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_849790,flood,FLOOD DETECTED,True,1.86
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_909806,flood,NO FLOOD DETECTED,False,0.06
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_94095,flood,NO FLOOD DETECTED,False,5.12
+1 scenarios,S7 external Sen1Floods11 2017 (no target),S1F_hand_9684,flood,NO FLOOD DETECTED,False,0.01
+2 change,flood image + pre-flood image,TW0138,flood,FLOOD DETECTED,True,60.89
+2 change,pre-flood image vs itself,TW0138,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0216,flood,FLOOD DETECTED,True,47.2
+2 change,pre-flood image vs itself,TW0216,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0479,flood,FLOOD DETECTED,True,34.38
+2 change,pre-flood image vs itself,TW0479,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0355,flood,FLOOD DETECTED,True,60.83
+2 change,pre-flood image vs itself,TW0355,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0516,flood,FLOOD DETECTED,True,45.15
+2 change,pre-flood image vs itself,TW0516,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0209,flood,FLOOD DETECTED,True,51.21
+2 change,pre-flood image vs itself,TW0209,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0284,flood,FLOOD DETECTED,True,87.97
+2 change,pre-flood image vs itself,TW0284,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0294,flood,FLOOD DETECTED,True,47.77
+2 change,pre-flood image vs itself,TW0294,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0359,no flood,NO FLOOD DETECTED,True,0.49
+2 change,pre-flood image vs itself,TW0359,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0536,no flood,NO FLOOD DETECTED,True,1.83
+2 change,pre-flood image vs itself,TW0536,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0089,no flood,NO FLOOD DETECTED,True,3.23
+2 change,pre-flood image vs itself,TW0089,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0215,flood,FLOOD DETECTED,True,36.26
+2 change,pre-flood image vs itself,TW0215,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0078,flood,FLOOD DETECTED,True,17.92
+2 change,pre-flood image vs itself,TW0078,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0168,flood,FLOOD DETECTED,True,7.79
+2 change,pre-flood image vs itself,TW0168,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0051,flood,NO FLOOD DETECTED,False,5.82
+2 change,pre-flood image vs itself,TW0051,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0153,flood,FLOOD DETECTED,True,27.89
+2 change,pre-flood image vs itself,TW0153,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0161,flood,FLOOD DETECTED,True,16.08
+2 change,pre-flood image vs itself,TW0161,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0034,flood,FLOOD DETECTED,True,17.17
+2 change,pre-flood image vs itself,TW0034,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0370,no flood,NO FLOOD DETECTED,True,4.76
+2 change,pre-flood image vs itself,TW0370,no flood,NO FLOOD DETECTED,True,0.0
+2 change,flood image + pre-flood image,TW0335,flood,FLOOD DETECTED,True,14.59
+2 change,pre-flood image vs itself,TW0335,no flood,NO FLOOD DETECTED,True,0.0
+3 formats,flood_with_river,GeoTIFF 2-band linear,FLOOD DETECTED,FLOOD DETECTED,True,65.21
+3 formats,flood_with_river,GeoTIFF 2-band dB,FLOOD DETECTED,FLOOD DETECTED,True,65.21
+3 formats,flood_with_river,GeoTIFF dB x100 int16,FLOOD DETECTED,FLOOD DETECTED,True,65.21
+3 formats,flood_with_river,two files VV + VH,FLOOD DETECTED,FLOOD DETECTED,True,65.21
+3 formats,flood_with_river,VV band only,FLOOD DETECTED,FLOOD DETECTED,True,66.38
+3 formats,flood_with_river,GeoTIFF in UTM 42N,FLOOD DETECTED,FLOOD DETECTED,True,61.85
+3 formats,flood_with_river,GeoTIFF 10 m pixels,FLOOD DETECTED,FLOOD DETECTED,True,62.97
+3 formats,flood_with_river,GeoTIFF 30 m pixels,FLOOD DETECTED,FLOOD DETECTED,True,58.5
+3 formats,flood_with_river,half of the image no-data,FLOOD DETECTED,FLOOD DETECTED,True,25.27
+3 formats,flood_with_river,PNG + typed corners,FLOOD DETECTED,FLOOD DETECTED,True,66.43
+3 formats,flood_with_river,PNG + centre point,FLOOD DETECTED,FLOOD DETECTED,True,60.98
+3 formats,flood_with_river,PNG + world file,FLOOD DETECTED,FLOOD DETECTED,True,66.43
+3 formats,flood_with_river,16-bit PNG + corners,FLOOD DETECTED,FLOOD DETECTED,True,66.43
+3 formats,flood_with_river,JPEG + corners,FLOOD DETECTED,FLOOD DETECTED,True,66.28
+3 formats,flood_with_river,Sentinel-1 GRD .zip (raw DN + calibration),FLOOD DETECTED,FLOOD DETECTED,True,65.18
+3 formats,flood_with_river,small crop 96 x 96 px,FLOOD DETECTED,FLOOD DETECTED,True,2.84
+3 formats,flood_with_river,PNG without location,FLOOD DETECTED,FLOOD DETECTED,True,78.67
+3 formats,river_only_april,GeoTIFF 2-band linear,NO FLOOD DETECTED,NO FLOOD DETECTED,True,4.35
+3 formats,river_only_april,GeoTIFF 2-band dB,NO FLOOD DETECTED,NO FLOOD DETECTED,True,4.35
+3 formats,river_only_april,GeoTIFF dB x100 int16,NO FLOOD DETECTED,NO FLOOD DETECTED,True,4.35
+3 formats,river_only_april,two files VV + VH,NO FLOOD DETECTED,NO FLOOD DETECTED,True,4.35
+3 formats,river_only_april,VV band only,NO FLOOD DETECTED,NO FLOOD DETECTED,True,2.27
+3 formats,river_only_april,GeoTIFF in UTM 42N,NO FLOOD DETECTED,NO FLOOD DETECTED,True,2.08
+3 formats,river_only_april,GeoTIFF 10 m pixels,NO FLOOD DETECTED,NO FLOOD DETECTED,True,2.32
+3 formats,river_only_april,GeoTIFF 30 m pixels,NO FLOOD DETECTED,NO FLOOD DETECTED,True,1.54
+3 formats,river_only_april,half of the image no-data,NO FLOOD DETECTED,NO FLOOD DETECTED,True,4.0
+3 formats,river_only_april,PNG + typed corners,NO FLOOD DETECTED,NO FLOOD DETECTED,True,2.28
+3 formats,river_only_april,PNG + centre point,NO FLOOD DETECTED,NO FLOOD DETECTED,True,3.19
+3 formats,river_only_april,PNG + world file,NO FLOOD DETECTED,NO FLOOD DETECTED,True,2.28
+3 formats,river_only_april,16-bit PNG + corners,NO FLOOD DETECTED,NO FLOOD DETECTED,True,2.28
+3 formats,river_only_april,JPEG + corners,NO FLOOD DETECTED,NO FLOOD DETECTED,True,2.34
+3 formats,river_only_april,Sentinel-1 GRD .zip (raw DN + calibration),NO FLOOD DETECTED,NO FLOOD DETECTED,True,4.31
+3 formats,river_only_april,small crop 96 x 96 px,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.0
+3 formats,river_only_april,PNG without location,NO FLOOD DETECTED,FLOOD DETECTED,True,6.45
+3 formats,dry_land,GeoTIFF 2-band linear,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.08
+3 formats,dry_land,GeoTIFF 2-band dB,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.08
+3 formats,dry_land,GeoTIFF dB x100 int16,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.08
+3 formats,dry_land,two files VV + VH,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.08
+3 formats,dry_land,VV band only,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.07
+3 formats,dry_land,GeoTIFF in UTM 42N,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.08
+3 formats,dry_land,GeoTIFF 10 m pixels,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.03
+3 formats,dry_land,GeoTIFF 30 m pixels,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.02
+3 formats,dry_land,half of the image no-data,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.06
+3 formats,dry_land,PNG + typed corners,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.07
+3 formats,dry_land,PNG + centre point,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.05
+3 formats,dry_land,PNG + world file,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.07
+3 formats,dry_land,16-bit PNG + corners,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.07
+3 formats,dry_land,JPEG + corners,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.07
+3 formats,dry_land,Sentinel-1 GRD .zip (raw DN + calibration),NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.09
+3 formats,dry_land,small crop 96 x 96 px,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.04
+3 formats,dry_land,PNG without location,NO FLOOD DETECTED,NO FLOOD DETECTED,True,0.1
+4 invalid,invalid input,all_nodata.tif,refused,refused: the image is empty (no valid pixels or a single constant value),True,
+4 invalid,invalid input,blank.png,refused,refused: the image is empty (no valid pixels or a single constant value),True,
+4 invalid,invalid input,colour_photo.jpg,refused,"refused: this is a COLOUR image (a normal photo, Google-Earth/optical satellite picture or a false-",True,
+4 invalid,invalid input,document.pdf,refused,"refused: unsupported file type '.pdf'. Use GeoTIFF (.tif), a Sentinel-1 GRD .zip or PNG/JPG.",True,
+4 invalid,invalid input,empty.png,refused,refused: empty.png is an empty file (0 bytes),True,
+4 invalid,invalid input,optical_4band.tif,refused,refused: optical_4band.tif has 4 bands (uint16) and no VV/VH band names: it looks like an OPTICAL i,True,
+4 invalid,invalid input,text_named.tif,refused,refused: text_named.tif could not be read as an image (RasterioIOError: '/tmp/resq_invalid_hmopowvd,True,
+4 invalid,invalid input,truncated.tif,refused,refused: truncated.tif could not be read as an image (RasterioIOError: Read failed. See previous ex,True,
+7 demo,demo,A_dadu_flood,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,B_flood_and_river,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,C_river_only_same_place_april,NO FLOOD DETECTED,NO FLOOD DETECTED,True,
+7 demo,demo,D_lake_only_april,NO FLOOD DETECTED,NO FLOOD DETECTED,True,
+7 demo,demo,E_dry_land,NO FLOOD DETECTED,NO FLOOD DETECTED,True,
+7 demo,demo,F_small_flood,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,G_river_only_april_2,NO FLOOD DETECTED,NO FLOOD DETECTED,True,
+7 demo,demo,H_flood_separate_VV_VH_files,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,I_full_Dadu_district_30Aug2022,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,J_png_flood_typed_corners,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,K_png_river_only_typed_corners,NO FLOOD DETECTED,NO FLOOD DETECTED,True,
+7 demo,demo,L_png_flood_centre_point,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,M_png_with_world_file,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,N_png_lake_with_bbox_file,NO FLOOD DETECTED,NO FLOOD DETECTED,True,
+7 demo,demo,O_png_flood_with_pre_flood_image,FLOOD DETECTED,FLOOD DETECTED,True,
+7 demo,demo,P_png_river_no_location_no_reference,ANY,FLOOD DETECTED,True,
+7 demo,demo,Q_optical_colour_photo,REJECTED,REJECTED,True,
+7 demo,demo,R_optical_multispectral_raster,REJECTED,REJECTED,True,
+7 demo,demo,S_empty_image,REJECTED,REJECTED,True,
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0016,flood,FLOOD DETECTED,True,28.06
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0017,flood,FLOOD DETECTED,True,27.44
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0020,flood,FLOOD DETECTED,True,15.29
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0021,flood,FLOOD DETECTED,True,45.47
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0022,flood,FLOOD DETECTED,True,76.29
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0027,flood,FLOOD DETECTED,True,8.74
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0028,flood,FLOOD DETECTED,True,3.52
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0030,flood,FLOOD DETECTED,True,7.0
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0063,flood,FLOOD DETECTED,True,19.11
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0068,flood,FLOOD DETECTED,True,82.0
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0069,flood,FLOOD DETECTED,True,79.63
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0080,flood,FLOOD DETECTED,True,28.98
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0081,flood,FLOOD DETECTED,True,23.31
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0102,flood,FLOOD DETECTED,True,8.32
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0107,flood,FLOOD DETECTED,True,60.74
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0108,flood,FLOOD DETECTED,True,55.49
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0129,flood,FLOOD DETECTED,True,32.3
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0133,flood,FLOOD DETECTED,True,9.72
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0136,flood,FLOOD DETECTED,True,16.67
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0138,flood,FLOOD DETECTED,True,66.38
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0140,flood,FLOOD DETECTED,True,41.78
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0141,flood,FLOOD DETECTED,True,55.47
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0146,flood,FLOOD DETECTED,True,32.61
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0147,flood,FLOOD DETECTED,True,43.72
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0154,flood,FLOOD DETECTED,True,60.67
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0194,flood,FLOOD DETECTED,True,31.27
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0195,flood,FLOOD DETECTED,True,56.81
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0196,flood,FLOOD DETECTED,True,45.06
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0209,flood,FLOOD DETECTED,True,47.26
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0216,flood,FLOOD DETECTED,True,50.41
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0234,flood,FLOOD DETECTED,True,7.67
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0235,flood,FLOOD DETECTED,True,6.33
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0237,flood,FLOOD DETECTED,True,31.1
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0281,flood,FLOOD DETECTED,True,3.65
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0284,flood,FLOOD DETECTED,True,88.0
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0288,flood,FLOOD DETECTED,True,90.07
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0293,flood,FLOOD DETECTED,True,33.46
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0294,flood,FLOOD DETECTED,True,59.26
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0295,flood,FLOOD DETECTED,True,84.86
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0328,flood,FLOOD DETECTED,True,11.15
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0331,no flood,NO FLOOD DETECTED,True,0.12
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0332,flood,NO FLOOD DETECTED,False,0.41
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0336,flood,FLOOD DETECTED,True,67.84
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0337,flood,FLOOD DETECTED,True,53.46
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0339,flood,FLOOD DETECTED,True,39.09
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0341,flood,FLOOD DETECTED,True,58.58
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0345,flood,FLOOD DETECTED,True,7.08
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0346,flood,FLOOD DETECTED,True,9.4
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0348,flood,FLOOD DETECTED,True,40.38
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0355,flood,FLOOD DETECTED,True,60.66
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0385,flood,FLOOD DETECTED,True,17.59
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0391,flood,FLOOD DETECTED,True,57.63
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0392,flood,FLOOD DETECTED,True,48.79
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0397,flood,FLOOD DETECTED,True,16.33
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0398,flood,FLOOD DETECTED,True,5.85
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0403,flood,FLOOD DETECTED,True,32.11
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0406,flood,FLOOD DETECTED,True,84.81
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0431,flood,FLOOD DETECTED,True,13.13
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0432,flood,FLOOD DETECTED,True,41.13
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0479,flood,FLOOD DETECTED,True,35.52
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0481,flood,FLOOD DETECTED,True,64.28
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0482,flood,FLOOD DETECTED,True,61.6
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0487,flood,FLOOD DETECTED,True,89.49
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0488,flood,FLOOD DETECTED,True,90.98
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0492,flood,FLOOD DETECTED,True,30.49
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0493,flood,FLOOD DETECTED,True,30.98
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0494,flood,FLOOD DETECTED,True,48.84
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0510,no flood,NO FLOOD DETECTED,True,0.09
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0513,flood,FLOOD DETECTED,True,14.06
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0515,flood,FLOOD DETECTED,True,47.51
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0516,flood,FLOOD DETECTED,True,47.32
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0519,flood,FLOOD DETECTED,True,23.26
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0520,flood,FLOOD DETECTED,True,24.31
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0521,flood,FLOOD DETECTED,True,50.79
+8 VV-only scenarios,"S1 flood season, held-out regions",TW0522,flood,FLOOD DETECTED,True,80.77
+8 VV-only scenarios,S2 Dadu district,TW0016,flood,FLOOD DETECTED,True,28.06
+8 VV-only scenarios,S2 Dadu district,TW0017,flood,FLOOD DETECTED,True,27.44
+8 VV-only scenarios,S2 Dadu district,TW0020,flood,FLOOD DETECTED,True,15.29
+8 VV-only scenarios,S2 Dadu district,TW0063,flood,FLOOD DETECTED,True,19.11
+8 VV-only scenarios,S2 Dadu district,TW0068,flood,FLOOD DETECTED,True,82.0
+8 VV-only scenarios,S2 Dadu district,TW0069,flood,FLOOD DETECTED,True,79.63
+8 VV-only scenarios,S2 Dadu district,TW0102,flood,FLOOD DETECTED,True,8.32
+8 VV-only scenarios,S2 Dadu district,TW0107,flood,FLOOD DETECTED,True,60.74
+8 VV-only scenarios,S2 Dadu district,TW0133,flood,FLOOD DETECTED,True,9.72
+8 VV-only scenarios,S2 Dadu district,TW0136,flood,FLOOD DETECTED,True,16.67
+8 VV-only scenarios,S2 Dadu district,TW0138,flood,FLOOD DETECTED,True,66.38
+8 VV-only scenarios,S2 Dadu district,TW0140,flood,FLOOD DETECTED,True,41.78
+8 VV-only scenarios,S2 Dadu district,TW0154,flood,FLOOD DETECTED,True,60.67
+8 VV-only scenarios,S2 Dadu district,TW0194,flood,FLOOD DETECTED,True,31.27
+8 VV-only scenarios,S2 Dadu district,TW0195,flood,FLOOD DETECTED,True,56.81
+8 VV-only scenarios,S2 Dadu district,TW0196,flood,FLOOD DETECTED,True,45.06
+8 VV-only scenarios,S2 Dadu district,TW0281,flood,FLOOD DETECTED,True,3.65
+8 VV-only scenarios,S2 Dadu district,TW0284,flood,FLOOD DETECTED,True,88.0
+8 VV-only scenarios,S2 Dadu district,TW0288,flood,FLOOD DETECTED,True,90.07
+8 VV-only scenarios,S2 Dadu district,TW0331,no flood,NO FLOOD DETECTED,True,0.12
+8 VV-only scenarios,S2 Dadu district,TW0332,flood,NO FLOOD DETECTED,False,0.41
+8 VV-only scenarios,S2 Dadu district,TW0336,flood,FLOOD DETECTED,True,67.84
+8 VV-only scenarios,S2 Dadu district,TW0337,flood,FLOOD DETECTED,True,53.46
+8 VV-only scenarios,S2 Dadu district,TW0355,flood,FLOOD DETECTED,True,60.66
+8 VV-only scenarios,S2 Dadu district,TW0385,flood,FLOOD DETECTED,True,17.59
+8 VV-only scenarios,S2 Dadu district,TW0391,flood,FLOOD DETECTED,True,57.63
+8 VV-only scenarios,S2 Dadu district,TW0392,flood,FLOOD DETECTED,True,48.79
+8 VV-only scenarios,S2 Dadu district,TW0479,flood,FLOOD DETECTED,True,35.52
+8 VV-only scenarios,S2 Dadu district,TW0481,flood,FLOOD DETECTED,True,64.28
+8 VV-only scenarios,S2 Dadu district,TW0482,flood,FLOOD DETECTED,True,61.6
+8 VV-only scenarios,S2 Dadu district,TW0487,flood,FLOOD DETECTED,True,89.49
+8 VV-only scenarios,S2 Dadu district,TW0488,flood,FLOOD DETECTED,True,90.98
+8 VV-only scenarios,S2 Dadu district,TW0510,no flood,NO FLOOD DETECTED,True,0.09
+8 VV-only scenarios,S2 Dadu district,TW0513,flood,FLOOD DETECTED,True,14.06
+8 VV-only scenarios,S2 Dadu district,TW0515,flood,FLOOD DETECTED,True,47.51
+8 VV-only scenarios,S2 Dadu district,TW0516,flood,FLOOD DETECTED,True,47.32
+8 VV-only scenarios,S4 small floods (1-10 %),TW0027,flood,FLOOD DETECTED,True,8.74
+8 VV-only scenarios,S4 small floods (1-10 %),TW0028,flood,FLOOD DETECTED,True,3.52
+8 VV-only scenarios,S4 small floods (1-10 %),TW0102,flood,FLOOD DETECTED,True,8.32
+8 VV-only scenarios,S4 small floods (1-10 %),TW0133,flood,FLOOD DETECTED,True,9.72
+8 VV-only scenarios,S4 small floods (1-10 %),TW0234,flood,FLOOD DETECTED,True,7.67
+8 VV-only scenarios,S4 small floods (1-10 %),TW0235,flood,FLOOD DETECTED,True,6.33
+8 VV-only scenarios,S4 small floods (1-10 %),TW0281,flood,FLOOD DETECTED,True,3.65
+8 VV-only scenarios,S4 small floods (1-10 %),TW0332,flood,NO FLOOD DETECTED,False,0.41
+8 VV-only scenarios,S4 small floods (1-10 %),TW0345,flood,FLOOD DETECTED,True,7.08
+8 VV-only scenarios,S4 small floods (1-10 %),TW0397,flood,FLOOD DETECTED,True,16.33
+8 VV-only scenarios,S4 small floods (1-10 %),TW0398,flood,FLOOD DETECTED,True,5.85
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0016_20220420,no flood,NO FLOOD DETECTED,True,1.16
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0017_20220216,no flood,NO FLOOD DETECTED,True,0.05
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0020_20220502,no flood,NO FLOOD DETECTED,True,0.14
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0021_20220303,no flood,NO FLOOD DETECTED,True,0.07
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0022_20220518,no flood,NO FLOOD DETECTED,True,0.04
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0027_20220420,no flood,FLOOD DETECTED,False,4.45
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0028_20220118,no flood,NO FLOOD DETECTED,True,0.32
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0030_20220319,no flood,NO FLOOD DETECTED,True,0.26
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0063_20220130,no flood,NO FLOOD DETECTED,True,0.05
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0068_20220526,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0069_20220523,no flood,NO FLOOD DETECTED,True,0.16
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0080_20220408,no flood,NO FLOOD DETECTED,True,0.02
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0081_20220521,no flood,NO FLOOD DETECTED,True,0.4
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0102_20220429,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0108_20220324,no flood,NO FLOOD DETECTED,True,0.02
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0129_20220219,no flood,NO FLOOD DETECTED,True,0.04
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0136_20220405,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0138_20220408,no flood,NO FLOOD DETECTED,True,2.5
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0140_20220526,no flood,NO FLOOD DETECTED,True,0.03
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0141_20220523,no flood,NO FLOOD DETECTED,True,0.59
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0146_20220303,no flood,NO FLOOD DETECTED,True,0.05
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0147_20220415,no flood,FLOOD DETECTED,False,14.38
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0154_20220526,no flood,NO FLOOD DETECTED,True,0.18
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0194_20220204,no flood,NO FLOOD DETECTED,True,0.74
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0195_20220130,no flood,NO FLOOD DETECTED,True,1.99
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0216_20220207,no flood,NO FLOOD DETECTED,True,1.82
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0234_20220403,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0235_20220518,no flood,NO FLOOD DETECTED,True,0.03
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0281_20220327,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0284_20220126,no flood,NO FLOOD DETECTED,True,0.35
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0288_20220511,no flood,NO FLOOD DETECTED,True,1.1
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0293_20220123,no flood,NO FLOOD DETECTED,True,0.16
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0294_20220303,no flood,NO FLOOD DETECTED,True,0.84
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0295_20220511,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0328_20220427,no flood,NO FLOOD DETECTED,True,0.52
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0331_20220420,no flood,NO FLOOD DETECTED,True,0.02
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0332_20220216,no flood,NO FLOOD DETECTED,True,0.5
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0336_20220303,no flood,NO FLOOD DETECTED,True,0.38
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0337_20220511,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0339_20220312,no flood,NO FLOOD DETECTED,True,0.03
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0341_20220420,no flood,NO FLOOD DETECTED,True,0.09
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0403_20220219,no flood,NO FLOOD DETECTED,True,0.01
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0431_20220130,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0488_20220523,no flood,NO FLOOD DETECTED,True,0.04
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0493_20220506,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0494_20220502,no flood,NO FLOOD DETECTED,True,0.01
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0513_20220123,no flood,NO FLOOD DETECTED,True,0.22
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0516_20220408,no flood,NO FLOOD DETECTED,True,1.08
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0521_20220303,no flood,NO FLOOD DETECTED,True,0.22
+8 VV-only scenarios,"S5 dry season, no flood",DRY_TW0522_20220223,no flood,NO FLOOD DETECTED,True,0.0
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0138_20220420,no flood,NO FLOOD DETECTED,True,2.27
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0216_20220420,no flood,NO FLOOD DETECTED,True,3.28
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0479_20220420,no flood,NO FLOOD DETECTED,True,1.16
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0355_20220420,no flood,NO FLOOD DETECTED,True,0.15
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0516_20220420,no flood,NO FLOOD DETECTED,True,1.02
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0209_20220420,no flood,NO FLOOD DETECTED,True,1.28
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0284_20220420,no flood,NO FLOOD DETECTED,True,0.3
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0294_20220420,no flood,NO FLOOD DETECTED,True,0.78
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0359_20220420,no flood,NO FLOOD DETECTED,True,0.09
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0536_20220420,no flood,NO FLOOD DETECTED,True,1.18
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0089_20220417,no flood,NO FLOOD DETECTED,True,2.37
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0215_20220420,no flood,NO FLOOD DETECTED,True,3.93
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0078_20220420,no flood,NO FLOOD DETECTED,True,3.43
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0168_20220420,no flood,NO FLOOD DETECTED,True,0.2
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0051_20220424,no flood,NO FLOOD DETECTED,True,0.34
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0153_20220420,no flood,NO FLOOD DETECTED,True,1.63
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0161_20220420,no flood,NO FLOOD DETECTED,True,0.34
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0034_20220420,no flood,NO FLOOD DETECTED,True,1.33
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0370_20220424,no flood,NO FLOOD DETECTED,True,0.26
+8 VV-only scenarios,"S6 rivers/lakes only, April 2022",PRE_TW0335_20220420,no flood,NO FLOOD DETECTED,True,2.1
