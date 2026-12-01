@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ResQFlood Poster 3 - Big Number</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --land:#e2e2de; --flood:#e3091f; --perm:#1e63ff; --red:#e3091f; --ink:#0d0d0d; --grey:#efefec; --mute:#5c5c5c;
+  --lg-bg:#0d0d0d; --lg-a:#e3091f; --lg-w:#fff; --lg-d:#fff; }
+body { background:#fff; }
+.poster { background:#fff; color:var(--ink); font-family:"Segoe UI", Arial, sans-serif; font-size:38px; line-height:1.22; display:flex; flex-direction:column; }
+.blk { font-family:"Segoe UI Black", "Segoe UI", sans-serif; font-weight:900; }
+.pad { padding-left:84px; padding-right:84px; }
+.tag { font-size:30px; letter-spacing:.22em; text-transform:uppercase; font-weight:800; color:var(--red); }
+
+.head { height:520px; padding-top:74px; display:grid; grid-template-columns:1200px minmax(0,1fr); gap:50px; }
+.brand { display:flex; align-items:center; gap:28px; }
+.brand [data-logo] { width:176px; height:176px; flex:none; }
+h1 { font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:176px; line-height:.9; letter-spacing:-.035em; white-space:nowrap; }
+h1 b { color:var(--red); }
+.sub { font-size:36px; color:var(--mute); margin-top:20px; }
+.team { display:flex; gap:40px; margin-top:22px; }
+.team small { display:block; font-size:28px; color:var(--red); font-weight:800; }
+.team strong { font-size:40px; white-space:nowrap; }
+.sup { margin-top:12px; font-size:35px; color:var(--mute); }
+.sup b { color:var(--ink); }
+.obj { border-left:14px solid var(--red); padding-left:34px; align-self:start; }
+.obj p { font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:60px; line-height:1.04; margin:10px 0 24px; letter-spacing:-.01em; }
+.goals { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center; }
+.goals div { font-size:30px; font-weight:700; }
+.goals .ic { display:block; margin:0 auto 4px; font-size:76px; color:var(--red); stroke-width:2; }
+
+.hero { height:1330px; position:relative; overflow:hidden; }
+.dist { position:absolute; right:0; top:0; width:920px; height:1330px; background:#fff;
+  --flood-op:1; --rt-short:#0d0d0d; --rt-aware:#0d0d0d; --rt-w:0; --boat-w:0; --town-fs:0px; --town-r:0px; --bnd:transparent; --sector:transparent; }
+.big { position:absolute; left:74px; top:6px; font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:700px; line-height:.8; letter-spacing:-.06em; color:var(--red); mix-blend-mode:multiply; }
+.unit { position:absolute; left:84px; top:590px; font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:150px; line-height:1; }
+.lead { position:absolute; left:84px; top:770px; font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:96px; line-height:1; letter-spacing:-.02em; }
+.lead em { font-style:normal; color:var(--red); display:block; margin-top:26px; }
+.where { position:absolute; left:84px; bottom:30px; font-size:34px; color:var(--mute); display:flex; align-items:center; gap:14px; }
+.where u { width:44px; height:28px; background:var(--red); }
+
+.steps { height:650px; background:var(--ink); color:#fff; padding-top:36px; }
+.cols { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:34px; margin-top:14px; position:relative; }
+.col { position:relative; }
+.col [data-map] { height:440px; border:5px solid #fff; --rt-w:20; --boat-w:12; --town-fs:0px; --town-r:22px; --flood-op:.78; --rt-short:#fff; --rt-aware:#35f09a; }
+.col.a [data-map] { --rt-w:0; --boat-w:0; --town-r:0px; }
+.col.b [data-map] { --rt-w:0; --boat-w:0; --town-r:0px; }
+.col h3 { font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:62px; margin-top:8px; display:flex; align-items:baseline; gap:16px; }
+.col h3 u { text-decoration:none; color:var(--red); }
+.col h3 span { font-family:"Segoe UI", sans-serif; font-weight:400; font-size:32px; color:#bdbdbd; }
+.col + .col::before { content:"›"; position:absolute; left:-33px; top:140px; font-size:110px; line-height:1; color:var(--red); font-weight:900; z-index:2; }
+
+.rows { flex:1; min-height:0; padding-top:40px; padding-bottom:40px; display:flex; flex-direction:column; justify-content:space-between; }
+.flow { display:flex; align-items:center; gap:16px; margin-top:12px; }
+.flow div { display:flex; align-items:center; gap:14px; font-weight:800; font-size:38px; white-space:nowrap; }
+.flow .ic { font-size:66px; color:var(--red); stroke-width:2; }
+.flow s { text-decoration:none; flex:1; border-top:6px solid var(--ink); min-width:20px; }
+.its { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:10px; }
+.it { border-top:14px solid var(--ink); padding-top:4px; display:grid; grid-template-columns:auto 1fr; column-gap:22px; align-items:center; }
+.it.done { border-top-color:#16803c; } .it.next { border-top-color:var(--red); }
+.it u { text-decoration:none; font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:132px; line-height:1; }
+.it.done u { color:#16803c; } .it.next u { color:var(--red); }
+.it small { font-size:28px; color:var(--mute); display:block; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+.it b { font-size:39px; line-height:1.08; display:block; }
+
+.foot { background:var(--red); color:#fff; height:236px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:56px; align-items:center; }
+.foot .tag { color:#fff; }
+.dels { display:flex; gap:22px; margin-top:8px; }
+.dels div { text-align:center; font-size:28px; width:128px; line-height:1.1; font-weight:600; }
+.dels .ic { display:block; margin:0 auto 4px; font-size:60px; stroke-width:2; }
+.pills { display:flex; flex-wrap:wrap; gap:9px; margin-top:10px; }
+.pills span { font-size:28px; padding:3px 15px; background:#fff; color:var(--ink); font-weight:700; white-space:nowrap; }
+.uni { text-align:right; }
+.uni img { height:96px; margin-left:auto; margin-bottom:6px; }
+.uni b { font-family:"Segoe UI Black", sans-serif; font-weight:900; font-size:62px; line-height:1; display:block; white-space:nowrap; }
+.uni span { font-size:36px; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <section class="head pad">
+    <div>
+      <div class="brand"><span data-logo></span><h1>ResQ<b>Flood</b></h1></div>
+      <p class="sub">Sentinel-1 SAR Flood Detection and Relief Access Planning for the Johi–Dadu Sector, Sindh</p>
+      <div class="team">
+        <div><small>22I-1648</small><strong>Haleema Naeem</strong></div>
+        <div><small>23I-0066</small><strong>Gulsher Khan</strong></div>
+        <div><small>23I-0698</small><strong>Hasan Altaf</strong></div>
+      </div>
+      <p class="sup">Supervisor: <b>Ms. Bushra Mehmood</b></p>
+    </div>
+    <div class="obj">
+      <div class="tag">Objective</div>
+      <p>Map the flood. Find the open road.</p>
+      <div class="goals">
+        <div><i data-i="sat"></i>Detect</div><div><i data-i="drop"></i>Separate</div><div><i data-i="road"></i>Route</div><div><i data-i="chat"></i>Verify</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero">
+    <div class="dist" data-map="district" data-layers="land flood perm"></div>
+    <div class="big">922</div>
+    <div class="unit">km of road</div>
+    <div class="lead">under water.<em>Which way is open?</em></div>
+    <div class="where"><u></u>Flood in Dadu district, 30 Aug 2022 &nbsp;<u style="background:#1e63ff"></u>Permanent water</div>
+  </section>
+
+  <section class="steps pad">
+    <div class="tag" style="color:#ff6b78">Our answer</div>
+    <div class="cols">
+      <div class="col a"><div data-map="route" data-layers="sar"></div><h3><u>1</u>See <span>radar through cloud</span></h3></div>
+      <div class="col b"><div data-map="route" data-layers="sar flood perm"></div><h3><u>2</u>Detect <span>U-Net flood map</span></h3></div>
+      <div class="col c"><div data-map="route" data-layers="sar flood perm vec"></div><h3><u>3</u>Reach <span>road + boat routes</span></h3></div>
+    </div>
+  </section>
+
+  <section class="rows pad">
+    <div>
+      <div class="tag">System</div>
+      <div class="flow">
+        <div><i data-i="sat"></i>Radar</div><s></s><div><i data-i="filter"></i>Clean</div><s></s><div><i data-i="net"></i>U-Net</div><s></s><div><i data-i="drop"></i>Flood map</div><s></s><div><i data-i="road"></i>Routes</div><s></s><div><i data-i="map"></i>Relief map</div>
+      </div>
+    </div>
+    <div>
+      <div class="tag">Project plan · 4 iterations</div>
+      <div class="its">
+        <div class="it done"><u>1</u><div><small>Mid FYP-1 · done</small><b>Flood dataset</b></div></div>
+        <div class="it next"><u>2</u><div><small>Final FYP-1</small><b>U-Net detector + app</b></div></div>
+        <div class="it"><u>3</u><div><small>FYP-2 · part 1</small><b>Road routes + reports</b></div></div>
+        <div class="it"><u>4</u><div><small>FYP-2 · part 2</small><b>Boat routes + pilot</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="foot pad">
+    <div>
+      <div class="tag">Deliverables · FYP-1</div>
+      <div class="dels">
+        <div><i data-i="data"></i>Dataset</div><div><i data-i="net"></i>U-Net model</div><div><i data-i="drop"></i>Detector</div><div><i data-i="map"></i>Web app</div><div><i data-i="flag"></i>Report + demo</div>
+      </div>
+    </div>
+    <div>
+      <div class="tag">Tools</div>
+      <div class="pills"><span>Python</span><span>PyTorch</span><span>Rasterio</span><span>NetworkX</span><span>FastAPI</span><span>Gradio</span><span>QGIS</span><span>Sentinel-1</span><span>OpenStreetMap</span><span>JRC Water</span></div>
+    </div>
+    <div class="uni"><img class="unilogo" src="assets/fast_nuces_logo.png" alt="" onerror="this.remove()"><b>FAST NUCES</b><span>Islamabad Campus</span></div>
+  </section>
+</div>
+<script src="map.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>

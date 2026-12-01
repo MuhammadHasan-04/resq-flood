@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ResQFlood Poster 4 - Layers</title>
+<link rel="stylesheet" href="common.css">
+<style>
+:root { --flood:#56c8ff; --perm:#ffffff; --bp:#0d3b8c; --bp2:#082a66; --ln:rgba(255,255,255,.8); --mute:#c4d6f5; --ye:#ffd84a; --gn:#7ff0b0;
+  --rt-short:#ff6b5e; --rt-aware:#7ff0b0; --rt-boat:#ffd84a; --rd-open:rgba(255,255,255,.75); --rd-risky:#ffd84a; --rd-blocked:#ff6b5e;
+  --lg-bg:#082a66; --lg-a:#ffd84a; --lg-w:#fff; --lg-d:#fff; --lg-ring:#fff; }
+body { background:var(--bp); }
+.poster { color:#fff; font-family:"Segoe UI", Arial, sans-serif; font-size:38px; line-height:1.25;
+  background:
+    linear-gradient(rgba(255,255,255,.07) 2px, transparent 2px) 0 0 / 72px 72px,
+    linear-gradient(90deg, rgba(255,255,255,.07) 2px, transparent 2px) 0 0 / 72px 72px,
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px) 0 0 / 18px 18px,
+    linear-gradient(165deg, var(--bp), var(--bp2));
+  padding:76px 84px 60px; display:flex; flex-direction:column; }
+.tag { font-family:Consolas, monospace; font-size:32px; letter-spacing:.16em; text-transform:uppercase; color:var(--ye); font-weight:700; }
+
+.head { display:grid; grid-template-columns:1160px minmax(0,1fr); gap:50px; height:540px; }
+.brand { display:flex; align-items:center; gap:28px; }
+.brand [data-logo] { width:184px; height:184px; flex:none; }
+h1 { font-family:Bahnschrift, sans-serif; font-stretch:82%; font-weight:700; font-size:212px; line-height:.92; white-space:nowrap; }
+h1 b { color:var(--ye); }
+.sub { font-size:36px; color:var(--mute); margin-top:20px; }
+.tb { margin-top:22px; display:grid; grid-template-columns:repeat(3,auto); border:3px solid var(--ln); width:max-content; }
+.tb div { padding:8px 26px 10px; border-right:3px solid var(--ln); }
+.tb div:nth-child(3) { border-right:0; }
+.tb small { display:block; font-family:Consolas, monospace; font-size:28px; color:var(--ye); }
+.tb strong { font-size:39px; white-space:nowrap; }
+.tb .sup { grid-column:1 / 4; border-right:0; border-top:3px solid var(--ln); font-size:35px; color:var(--mute); }
+.tb .sup b { color:#fff; }
+.obj { border:3px solid var(--ln); background:rgba(8,42,102,.7); padding:28px 34px; align-self:start; }
+.obj p { font-family:Bahnschrift, sans-serif; font-size:60px; line-height:1.06; font-weight:700; margin:8px 0 22px; }
+.goals { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; text-align:center; }
+.goals div { font-family:Consolas, monospace; font-size:29px; color:var(--mute); }
+.goals .ic { display:block; margin:0 auto 4px; font-size:76px; color:var(--ye); }
+
+.stack { position:relative; height:2030px; margin-top:10px; }
+.pl { position:absolute; left:204px; width:1250px; height:822px; transform:rotateX(58deg) rotateZ(-38deg); border:6px solid #fff; background:rgba(255,255,255,.07); box-shadow:0 0 60px rgba(0,0,0,.35);
+  --rt-w:26; --boat-w:16; --boat-dash:6 34; --town-fs:0px; --town-r:30px; --rd-w:4; --flood-op:.92; }
+.pl.p1 { top:1170px; background:#05090d; }
+.pl.p2 { top:780px; }
+.pl.p3 { top:390px; }
+.pl.p4 { top:0; }
+.pl.p3 .rt, .pl.p3 .town, .pl.p4 .rd { display:none; }
+.lab { position:absolute; left:1590px; right:0; border-left:8px solid var(--ye); padding-left:26px; }
+.lab u { text-decoration:none; font-family:Consolas, monospace; font-size:40px; color:var(--ye); font-weight:700; display:block; }
+.lab b { font-family:Bahnschrift, sans-serif; font-size:88px; line-height:1; display:block; }
+.lab span { font-size:34px; color:var(--mute); display:block; margin-top:6px; }
+.lab::before { content:""; position:absolute; left:-150px; top:50%; width:142px; border-top:4px dashed var(--ye); }
+.l4 { top:310px; } .l3 { top:700px; } .l2 { top:1090px; } .l1 { top:1480px; }
+.note { position:absolute; left:0; top:24px; }
+.note b { font-family:Bahnschrift, sans-serif; font-size:76px; line-height:1; display:block; }
+.note span { font-size:36px; color:var(--mute); }
+.res { position:absolute; left:0; bottom:20px; display:flex; gap:18px; }
+.key { border:3px solid var(--ln); background:rgba(8,42,102,.85); padding:12px 24px 14px; border-left:14px solid var(--rt-short); }
+.key.ok { border-left-color:var(--gn); }
+.key small { font-family:Consolas, monospace; font-size:29px; color:var(--mute); display:block; }
+.key b { font-family:Bahnschrift, sans-serif; font-size:74px; line-height:1; }
+.key b i { font-style:normal; font-size:34px; color:var(--mute); }
+
+.rows { flex:1; min-height:0; display:flex; flex-direction:column; justify-content:space-between; padding-top:30px; }
+.its { display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:14px; }
+.it { border:3px solid #fff; border-right-width:0; background:rgba(255,255,255,.1); padding:16px 24px; display:grid; grid-template-columns:auto 1fr; column-gap:22px; align-items:center; }
+.it:last-child { border-right-width:3px; }
+.it.done { background:rgba(127,240,176,.16); }
+.it u { text-decoration:none; font-family:Consolas, monospace; font-weight:700; font-size:128px; line-height:.95; color:var(--ye); }
+.it.done u { color:var(--gn); }
+.it small { font-family:Consolas, monospace; font-size:28px; color:var(--mute); display:block; }
+.it b { font-size:40px; line-height:1.1; display:block; }
+.last { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:56px; align-items:end; }
+.dels { display:flex; gap:22px; margin-top:12px; }
+.dels div { text-align:center; font-size:29px; color:var(--mute); width:134px; line-height:1.1; }
+.dels .ic { display:block; margin:0 auto 6px; font-size:64px; color:var(--gn); }
+.pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+.pills span { font-family:Consolas, monospace; font-size:29px; padding:4px 16px; border:2px solid var(--ln); white-space:nowrap; }
+.uni { text-align:right; }
+.uni img { height:110px; margin-left:auto; margin-bottom:8px; }
+.uni b { font-family:Bahnschrift, sans-serif; font-size:64px; line-height:1; display:block; white-space:nowrap; }
+.uni span { font-size:36px; color:var(--mute); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <section class="head">
+    <div>
+      <div class="brand"><span data-logo></span><h1>ResQ<b>Flood</b></h1></div>
+      <p class="sub">Sentinel-1 SAR Flood Detection and Relief Access Planning for the Johi–Dadu Sector, Sindh</p>
+      <div class="tb">
+        <div><small>22I-1648</small><strong>Haleema Naeem</strong></div>
+        <div><small>23I-0066</small><strong>Gulsher Khan</strong></div>
+        <div><small>23I-0698</small><strong>Hasan Altaf</strong></div>
+        <div class="sup">Supervisor: <b>Ms. Bushra Mehmood</b></div>
+      </div>
+    </div>
+    <div class="obj">
+      <div class="tag">Objective</div>
+      <p>Build flood relief maps, layer by layer, from radar.</p>
+      <div class="goals">
+        <div><i data-i="sat"></i>Detect</div><div><i data-i="drop"></i>Separate</div><div><i data-i="road"></i>Route</div><div><i data-i="chat"></i>Verify</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stack">
+    <div class="note"><div class="tag">System architecture</div><b>One place. Four layers.</b><span>Johi–Dadu, 30 Aug 2022</span></div>
+    <div class="pl p1" data-map="route" data-layers="sar"></div>
+    <div class="pl p2" data-map="route" data-layers="flood perm"></div>
+    <div class="pl p3" data-map="route" data-layers="vec"></div>
+    <div class="pl p4" data-map="route" data-layers="vec"></div>
+    <div class="lab l4"><u>04</u><b>Routes</b><span>road A* + boat path</span></div>
+    <div class="lab l3"><u>03</u><b>Roads</b><span>OSM, flood-scored</span></div>
+    <div class="lab l2"><u>02</u><b>Flood</b><span>U-Net, rivers removed</span></div>
+    <div class="lab l1"><u>01</u><b>Radar</b><span>Sentinel-1, Lee filter</span></div>
+    <div class="res">
+      <div class="key"><small>SHORTEST ROAD</small><b>3.0 <i>km flooded</i></b></div>
+      <div class="key ok"><small>RESQFLOOD ROUTE</small><b>1.5 <i>km flooded</i></b></div>
+    </div>
+  </section>
+
+  <section class="rows">
+    <div>
+      <div class="tag">Project plan · 4 iterations</div>
+      <div class="its">
+        <div class="it done"><u>1</u><div><small>MID FYP-1 ✓</small><b>Flood dataset</b></div></div>
+        <div class="it"><u>2</u><div><small>FINAL FYP-1</small><b>U-Net detector + app</b></div></div>
+        <div class="it"><u>3</u><div><small>FYP-2 · PART 1</small><b>Road routes + reports</b></div></div>
+        <div class="it"><u>4</u><div><small>FYP-2 · PART 2</small><b>Boat routes + pilot</b></div></div>
+      </div>
+    </div>
+    <div class="last">
+      <div>
+        <div class="tag">Deliverables · FYP-1</div>
+        <div class="dels">
+          <div><i data-i="data"></i>Dataset</div><div><i data-i="net"></i>U-Net model</div><div><i data-i="drop"></i>Detector</div><div><i data-i="map"></i>Web app</div><div><i data-i="flag"></i>Report + demo</div>
+        </div>
+      </div>
+      <div>
+        <div class="tag">Tools</div>
+        <div class="pills"><span>Python</span><span>PyTorch</span><span>Rasterio</span><span>NetworkX</span><span>FastAPI</span><span>Gradio</span><span>QGIS</span><span>Sentinel-1</span><span>OpenStreetMap</span><span>JRC Water</span></div>
+      </div>
+      <div class="uni"><img class="unilogo" src="assets/fast_nuces_logo.png" alt="" onerror="this.remove()"><b>FAST NUCES</b><span>Islamabad Campus</span></div>
+    </div>
+  </section>
+</div>
+<script src="map.js"></script>
+<script src="shared.js"></script>
+</body>
+</html>

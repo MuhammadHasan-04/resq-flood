@@ -1,0 +1,47 @@
+/* Shared by all ResQFlood posters. Page = 22.5in x 34.5in portrait (2160 x 3312 CSS px at 96 px/in). */
+@page { size: 22.5in 34.5in; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.poster { width: 2160px; height: 3312px; position: relative; overflow: hidden; }
+ul { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, h4, p { margin: 0; }
+svg.ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+[data-logo] { display: inline-block; line-height: 0; }
+[data-logo] svg { width: 100%; height: 100%; display: block; }
+
+/* Crops of the project's own figures (cuts away matplotlib titles and margins) */
+.crop { position: relative; overflow: hidden; }
+.crop img { position: absolute; max-width: none; }
+.chip { aspect-ratio: 1 / 1; }
+.chip img { width: 105.26%; left: -2.63%; top: -8.04%; }
+.s1 { aspect-ratio: 760 / 1074; }
+.s1 img { width: 315.8%; top: -8.29%; }
+.s1.vv img { left: -3.95%; }
+.s1.fc img { left: -107.9%; }
+.s1.mask img { left: -211.8%; }
+.boat { aspect-ratio: 858 / 721; }
+.boat img { width: 213.9%; left: -113.9%; top: 0; }
+.fill img, img.fill { width: 100%; height: 100%; object-fit: cover; display: block; }
+.unilogo { display: block; }
+
+/* ---- Layered real-data map: radar + flood + permanent water + vector roads/routes ---- */
+[data-map] { position: relative; overflow: hidden; background: #05090d; }
+[data-map] > img, [data-map] > svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-map] .m-sar { filter: var(--sar-filter, none); opacity: var(--sar-op, 1); }
+[data-map] .m-fl { filter: url(#tint-flood); opacity: var(--flood-op, .85); }
+[data-map] .m-pm { filter: url(#tint-perm); opacity: var(--perm-op, .95); }
+[data-map] .m-ld { filter: url(#tint-land); }
+.rd { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: var(--rd-w, 3); }
+.rd-open { stroke: var(--rd-open, rgba(255,255,255,.55)); }
+.rd-risky { stroke: var(--rd-risky, #ffb020); }
+.rd-blocked { stroke: var(--rd-blocked, #ff4d3d); stroke-width: calc(var(--rd-w, 3) * 1.5); }
+.rt { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: var(--rt-w, 18); paint-order: stroke; }
+.rt-short { stroke: var(--rt-short, #111); }
+.rt-aware { stroke: var(--rt-aware, #19c37d); }
+.rt-boat { stroke: var(--rt-boat, #fff); stroke-dasharray: var(--boat-dash, 4 30); stroke-width: var(--boat-w, 14); }
+.town .t-o { r: var(--town-r, 26px); fill: var(--town-o, #fff); }
+.town .t-i { r: calc(var(--town-r, 26px) * .5); fill: var(--town-i, #111); }
+.town .t-l { font: 700 var(--town-fs, 58px) "Segoe UI", Arial, sans-serif; fill: var(--town-ink, #fff); stroke: var(--town-halo, rgba(0,0,0,.75)); stroke-width: 12px; paint-order: stroke; transform: translate(34px, -30px); }
+.town-jhandiani .t-l { transform: translate(40px, 22px); }
+.bnd { fill: none; stroke: var(--bnd, #fff); stroke-width: 5; }
+.sector { fill: none; stroke: var(--sector, #ffb020); stroke-width: 7; stroke-dasharray: 26 20; }
