@@ -1,0 +1,12 @@
+{
+  "best_run": "M2_C6_r34_lee_plus_weak",
+  "checkpoints": [
+    "../M2_C6_r34_lee_plus_weak/best.pt"
+  ],
+  "unet_threshold": 0.4,
+  "vv_threshold_db": -13.0,
+  "norm_stats": "/mnt/c/Users/ha797/Documents/Codex/2026-08-24/th/outputs/FLOOD_TRAINING_DATA/02_splits/norm_stats.json",
+  "channels": "lee",
+  "val_iou": 0.7616,
+  "test_iou": 0.9013
+}
