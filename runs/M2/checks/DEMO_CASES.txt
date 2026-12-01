@@ -1,0 +1,21 @@
+model: /mnt/c/Users/ha797/Documents/Codex/2026-08-24/th/ResQFlood/runs/M2/best_model.json | U-Net + fallback (fused) · single-pol U-Net for VV-only/PNG 
+PASS  A_dadu_flood                          expected FLOOD DETECTED     got FLOOD DETECTED     88.38 km² flood, 0.47 km² permanent water (JRC Global Surface Water)
+PASS  B_flood_and_river                     expected FLOOD DETECTED     got FLOOD DETECTED     65.21 km² flood, 4.12 km² permanent water (JRC Global Surface Water)
+PASS  C_river_only_same_place_april         expected NO FLOOD DETECTED  got NO FLOOD DETECTED  4.35 km² flood, 3.82 km² permanent water (JRC Global Surface Water)
+PASS  D_lake_only_april                     expected NO FLOOD DETECTED  got NO FLOOD DETECTED  0.32 km² flood, 19.8 km² permanent water (JRC Global Surface Water)
+PASS  E_dry_land                            expected NO FLOOD DETECTED  got NO FLOOD DETECTED  0.0 km² flood, 0.0 km² permanent water (JRC Global Surface Water)
+PASS  F_small_flood                         expected FLOOD DETECTED     got FLOOD DETECTED     7.75 km² flood, 0.0 km² permanent water (JRC Global Surface Water)
+PASS  G_river_only_april_2                  expected NO FLOOD DETECTED  got NO FLOOD DETECTED  4.23 km² flood, 2.61 km² permanent water (JRC Global Surface Water)
+PASS  H_flood_separate_VV_VH_files          expected FLOOD DETECTED     got FLOOD DETECTED     51.35 km² flood, 3.34 km² permanent water (JRC Global Surface Water)
+PASS  I_full_Dadu_district_30Aug2022        expected FLOOD DETECTED     got FLOOD DETECTED     2228.42 km² flood, 179.91 km² permanent water (JRC Global Surface Water)
+PASS  J_png_flood_typed_corners             expected FLOOD DETECTED     got FLOOD DETECTED     66.44 km² flood, 4.12 km² permanent water (JRC Global Surface Water)
+PASS  K_png_river_only_typed_corners        expected NO FLOOD DETECTED  got NO FLOOD DETECTED  2.28 km² flood, 3.71 km² permanent water (JRC Global Surface Water)
+PASS  L_png_flood_centre_point              expected FLOOD DETECTED     got FLOOD DETECTED     79.18 km² flood, 0.4 km² permanent water (JRC Global Surface Water)
+PASS  M_png_with_world_file                 expected FLOOD DETECTED     got FLOOD DETECTED     88.08 km² flood, 0.47 km² permanent water (JRC Global Surface Water)
+PASS  N_png_lake_with_bbox_file             expected NO FLOOD DETECTED  got NO FLOOD DETECTED  0.09 km² flood, 17.01 km² permanent water (JRC Global Surface Water)
+PASS  O_png_flood_with_pre_flood_image      expected FLOOD DETECTED     got FLOOD DETECTED     72.25 km² flood, 6.44 km² permanent water (pre-flood reference image)
+PASS  P_png_river_no_location_no_reference  expected ANY                got FLOOD DETECTED     6.23 km² flood, 0.0 km² permanent water (not removed)
+PASS  Q_optical_colour_photo                expected REJECTED           got REJECTED           this is a COLOUR image (a normal photo, Google-Earth/optical satellite picture or a false-colour composite). The detector reads radar (Sentinel-1) backscatter, 
+PASS  R_optical_multispectral_raster        expected REJECTED           got REJECTED           R_optical_multispectral.tif has 4 bands (uint16) and no VV/VH band names: it looks like an OPTICAL image (e.g. RGB / Sentinel-2 / Landsat). This detector reads 
+PASS  S_empty_image                         expected REJECTED           got REJECTED           the image is empty (no valid pixels or a single constant value)
+Demo check: 19/19 cases correct

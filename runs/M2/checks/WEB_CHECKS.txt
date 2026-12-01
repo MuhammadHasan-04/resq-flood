@@ -1,0 +1,47 @@
+PASS  health answers  U-Net + fallback (fused) · single-pol U-Net for VV-only/PNG on cuda
+PASS  model is loaded (not backup mode)  /mnt/c/Users/ha797/Documents/Codex/2026-08-24/th/ResQFlood/runs/M2/best_model.json
+PASS  demo list has the prepared cases  19 cases
+PASS  demo case A_dadu_flood  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case B_flood_and_river  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case C_river_only_same_place_april  expected NO FLOOD DETECTED, got NO FLOOD DETECTED
+PASS  demo case D_lake_only_april  expected NO FLOOD DETECTED, got NO FLOOD DETECTED
+PASS  demo case E_dry_land  expected NO FLOOD DETECTED, got NO FLOOD DETECTED
+PASS  demo case F_small_flood  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case G_river_only_april_2  expected NO FLOOD DETECTED, got NO FLOOD DETECTED
+PASS  demo case H_flood_separate_VV_VH_files  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case I_full_Dadu_district_30Aug2022  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case J_png_flood_typed_corners  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case K_png_river_only_typed_corners  expected NO FLOOD DETECTED, got NO FLOOD DETECTED
+PASS  demo case L_png_flood_centre_point  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case M_png_with_world_file  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case N_png_lake_with_bbox_file  expected NO FLOOD DETECTED, got NO FLOOD DETECTED
+PASS  demo case O_png_flood_with_pre_flood_image  expected FLOOD DETECTED, got FLOOD DETECTED
+PASS  demo case P_png_river_no_location_no_reference  expected ANY, got FLOOD DETECTED
+PASS  demo case Q_optical_colour_photo  expected REJECTED, got REJECTED
+PASS  demo case R_optical_multispectral_raster  expected REJECTED, got REJECTED
+PASS  demo case S_empty_image  expected REJECTED, got REJECTED
+      all demo cases in 55s
+PASS  unknown demo case gives 404  404
+PASS  upload GeoTIFF: flood  FLOOD DETECTED 88.2 km²
+PASS  upload GeoTIFF: dry land  NO FLOOD DETECTED
+PASS  upload VV + VH as two files: one result, dual polarisation  1 result(s), VV + VH (dual)
+PASS  upload PNG + typed corners  JRC Global Surface Water
+PASS  upload PNG + swapped corners: corrected with a warning  ['WARNING: the corners looked swapped (latitude before longitude); they were read as west 67.82446, south 26.64376, east 67.91662, north 26.73592.']
+PASS  upload PNG without a location: answered, permanent water not removed  not removed
+PASS  upload PNG + absurd corners: refused with a message  This location (W 60, S 20, E 80, N 40) for an image 512 pixels wide gives pixels of 3766 m. Sentinel-1 images have 10 to 40 m pixels (quick-looks up t
+PASS  upload PNG + text as location: refused with a message  location: give 4 numbers (west south east north) or 2 numbers (latitude, longitude)
+PASS  upload PNG + world file  [67.77912, 26.44308, 67.87128, 26.53524]
+PASS  upload PNG + bbox file: lake only  NO FLOOD DETECTED
+PASS  upload PNG + pre-flood PNG  pre-flood reference image
+PASS  bad pre-flood image is ignored, flood image still answered  FLOOD DETECTED
+PASS  refused with a message: Q_optical_colour_photo.jpg  this is a COLOUR image (a normal photo, Google-Earth/optical satellite picture or a false-colour composite). The detector reads radar (Sentinel-1) bac
+PASS  refused with a message: R_optical_multispectral.tif  R_optical_multispectral.tif has 4 bands (uint16) and no VV/VH band names: it looks like an OPTICAL image (e.g. RGB / Sentinel-2 / Landsat). This detec
+PASS  refused with a message: S_empty_image.png  the image is empty (no valid pixels or a single constant value)
+PASS  batch of 4 files: each answered on its own  {'A_dadu_flood': 'FLOOD DETECTED', 'E_dry_land': 'NO FLOOD DETECTED', 'Q_optical_colour_photo': 'rejected', 'J_png_flood_typed_corners': 'FLOOD DETECT
+PASS  unsupported file type: refused with a message  unsupported file type '.md'. Use GeoTIFF (.tif), a Sentinel-1 GRD .zip or PNG/JPG.
+PASS  pixel size that is not a number: 400 with a message  400
+PASS  no file in the request: clear error, no crash  422
+PASS  web page is served  200
+PASS  service still healthy after all requests  U-Net + fallback (fused) · single-pol U-Net for VV-only/PNG
+
+44/44 web checks passed
