@@ -1,0 +1,17 @@
+# Send only what the image needs (the repository holds about 1.3 GB of model runs and the poster).
+**
+!requirements.txt
+!resqflood/**
+!app/**
+!scripts/**
+!config/**
+!frontend/**
+!runs/M2/best_model.json
+!runs/M2/detector.json
+!runs/M2_C6_r34_lee_plus_weak/best.pt
+!runs/M2_VV_single_pol/best.pt
+!runs/M2_CHECKPOINT_20261120/norm_stats.json
+frontend/node_modules
+frontend/dist
+**/__pycache__
+**/*.pyc
