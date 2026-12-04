@@ -1,0 +1,14 @@
+# Run the published ResQFlood image:   docker compose up      ->  http://localhost:8000
+# (build it locally instead with:      docker compose up --build)
+services:
+  resqflood:
+    image: ghcr.io/muhammadhasan-04/resq-flood:latest
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - resq-cache:/app/cache        # JRC water tiles and satellite passes, kept between restarts
+    restart: unless-stopped
+
+volumes:
+  resq-cache:
