@@ -22,6 +22,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 \
     RESQ_FRONTEND_DIST=/app/frontend/dist
 WORKDIR /app
 
+# rasterio's wheel needs the XML library, which the slim base image leaves out
+RUN apt-get update && apt-get install -y --no-install-recommends libexpat1 && rm -rf /var/lib/apt/lists/*
+
 # CPU builds of the same library versions the model was trained and tested with
 RUN pip install --index-url https://download.pytorch.org/whl/cpu torch==2.11.0 torchvision==0.26.0
 COPY requirements.txt ./
