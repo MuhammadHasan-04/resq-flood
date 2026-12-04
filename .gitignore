@@ -25,3 +25,8 @@ config/local.yaml
 Thumbs.db
 .vscode/
 .idea/
+
+# web page build and dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/outputs/
